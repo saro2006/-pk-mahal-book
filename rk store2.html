@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Store Billing System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+        body {
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2e7d32, #43a047);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(46,125,50,0.3);
+        }
+
+        header h1 { font-size: 28px; margin-bottom: 5px; }
+        header p { opacity: 0.9; font-size: 14px; }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            color: #1a1a2e;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card h2 .badge {
+            background: #2e7d32;
+            color: white;
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-left: auto;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #2e7d32;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46,125,50,0.12);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .btn-primary:hover { background: #1b5e20; transform: translateY(-1px); }
+
+        .btn-success {
+            background: #1565c0;
+            color: white;
+        }
+
+        .btn-success:hover { background: #0d47a1; transform: translateY(-1px); }
+
+        .btn-danger {
+            background: #c62828;
+            color: white;
+        }
+
+        .btn-danger:hover { background: #b71c1c; }
+
+        .btn-warning {
+            background: #e65100;
+            color: white;
+        }
+
+        .btn-warning:hover { background: #bf360c; }
+
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 12px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        table th {
+            background: #f5f5f5;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        table tr:hover td { background: #fafafa; }
+
+        .item-list-wrapper {
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .item-list-wrapper::-webkit-scrollbar { width: 6px; }
+        .item-list-wrapper::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 3px; }
+        .item-list-wrapper::-webkit-scrollbar-thumb { background: #bbb; border-radius: 3px; }
+
+        .qty-input {
+            width: 60px;
+            padding: 5px 8px;
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .qty-input:focus {
+            border-color: #2e7d32;
+            outline: none;
+        }
+
+        .empty-msg {
+            color: #999;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 14px;
+        }
+
+        .bill-summary {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 15px 18px;
+            margin-top: 15px;
+        }
+
+        .bill-summary .line {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 14px;
+        }
+
+        .bill-summary .line.total {
+            border-top: 2px solid #ddd;
+            margin-top: 6px;
+            padding-top: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #2e7d32;
+        }
+
+        .bill-summary .line.discount {
+            color: #c62828;
+        }
+
+        .inline-flex {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .mt-10 { margin-top: 10px; }
+        .mt-15 { margin-top: 15px; }
+        .mb-10 { margin-bottom: 10px; }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .w-full { width: 100%; }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal h2 {
+            margin-bottom: 18px;
+            color: #1a1a2e;
+        }
+
+        .modal .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .modal .close-btn:hover { color: #333; }
+
+        .bill-preview {
+            font-family: 'Courier New', monospace;
+            background: #fff;
+            padding: 20px;
+            border: 1px dashed #ccc;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .action-icons button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 2px 5px;
+            border-radius: 4px;
+            transition: 0.15s;
+        }
+
+        .action-icons button:hover { background: #f0f0f0; }
+        .action-icons .edit:hover { color: #1565c0; }
+        .action-icons .delete:hover { color: #c62828; }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2e7d32;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            z-index: 2000;
+            font-weight: 500;
+        }
+
+        .notification.show { transform: translateX(0); }
+        .notification.error { background: #c62828; }
+
+        .total-items-badge {
+            background: #e8f5e9;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🥬 Grocery Store Billing System</h1>
+        <p>Admin Panel — Manage Items, Calculate Prices & Generate Bills</p>
+    </header>
+
+    <div class="dashboard">
+        <!-- LEFT COLUMN -->
+        <div>
+            <!-- Add / Edit Item -->
+            <div class="card">
+                <h2>
+                    <span>📦</span> Manage Grocery Items
+                    <span class="badge">Admin</span>
+                </h2>
+
+                <input type="hidden" id="editId" value="">
+
+                <div class="form-group">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName" placeholder="e.g. Rice, Oil, Sugar">
+                </div>
+
+                <div class="form-group">
+                    <label for="itemCategory">Category</label>
+                    <select id="itemCategory">
+                        <option value="Grains">Grains</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Snacks">Snacks</option>
+                        <option value="Spices">Spices</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Household">Household</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemPrice">Price (₹)</label>
+                    <input type="number" id="itemPrice" placeholder="0.00" min="0" step="0.01">
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="saveItem()">➕ Add Item</button>
+                    <button class="btn btn-warning" onclick="resetForm()" style="display:none;" id="cancelEditBtn">✖ Cancel Edit</button>
+                </div>
+            </div>
+
+            <!-- Item List -->
+            <div class="card">
+                <h2>
+                    <span>🗂️</span> Item Inventory
+                    <span class="badge" id="itemCount">0</span>
+                </h2>
+                <div class="item-list-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Name</th><th>Category</th><th>Price</th><th style="width:70px;">Actions</th></tr>
+                        </thead>
+                        <tbody id="itemTableBody">
+                            <tr><td colspan="4" class="empty-msg">No items added yet. Use the form to add groceries.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="card">
+                <h2><span>📊</span> Quick Stats</h2>
+                <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                    <div style="flex:1; min-width:100px; background:#e8f5e9; padding:12px; border-radius:8px; text-align:center;">
+                        <div style="font-size:24px; font-weight:700; color:#2e7d32;" id="statItems">0</div>
+                        <div style="font-size:12px; color:#555;">Total Items</div>
+                    </div>
+                    <div style="flex:1; min-width:100px; background:#e3f2fd; padding:12px; border-radius:8px; text-align:center;">
+                        <div style="font-size:24px; font-weight:700; color:#1565c0;" id="statCategories">0</div>
+                        <div style="font-size:12px; color:#555;">Categories</div>
+                    </div>
+                    <div style="flex:1; min-width:100px; background:#fff3e0; padding:12px; border-radius:8px; text-align:center;">
+                        <div style="font-size:24px; font-weight:700; color:#e65100;" id="statAvgPrice">₹0</div>
+                        <div style="font-size:12px; color:#555;">Avg Price</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div>
+            <!-- Billing Section -->
+            <div class="card">
+                <h2><span>🧾</span> Create Bill</h2>
+
+                <div class="form-group">
+                    <label for="customerName">Customer Name</label>
+                    <input type="text" id="customerName" placeholder="Enter customer name">
+                </div>
+
+                <div class="form-group">
+                    <label for="billItemSelect">Add Item to Bill</label>
+                    <div class="inline-flex">
+                        <select id="billItemSelect" style="flex:1; min-width:150px;">
+                            <option value="">— Select Item —</option>
+                        </select>
+                        <input type="number" id="billQty" class="qty-input" value="1" min="1" style="width:70px;">
+                        <button class="btn btn-success btn-sm" onclick="addToBill()">➕ Add</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="discountInput">Discount (%)</label>
+                    <input type="number" id="discountInput" value="0" min="0" max="100" step="0.5">
+                </div>
+
+                <div id="billItemsContainer">
+                    <table>
+                        <thead>
+                            <tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th><th style="width:35px;"></th></tr>
+                        </thead>
+                        <tbody id="billTableBody">
+                            <tr><td colspan="5" class="empty-msg">No items in bill. Add items above.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bill-summary" id="billSummary" style="display:none;">
+                    <div class="line"><span>Subtotal</span><span id="subtotal">₹0.00</span></div>
+                    <div class="line discount"><span>Discount (<span id="discountPct">0</span>%)</span><span id="discountAmt">-₹0.00</span></div>
+                    <div class="line total"><span>Grand Total</span><span id="grandTotal">₹0.00</span></div>
+                    <div class="line" style="font-size:12px; color:#888; border-top:1px solid #eee; padding-top:6px; margin-top:6px;">
+                        <span>Total Items</span><span id="totalQtyBill">0</span>
+                    </div>
+                </div>
+
+                <div class="btn-group mt-15">
+                    <button class="btn btn-primary" onclick="generateBill()">🧾 Generate Bill</button>
+                    <button class="btn btn-danger" onclick="clearBill()">🗑️ Clear Bill</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bill Modal -->
+<div class="modal-overlay" id="billModal">
+    <div class="modal">
+        <button class="close-btn" onclick="closeBillModal()">&times;</button>
+        <h2>🧾 Printed Bill</h2>
+        <div id="billPreview" class="bill-preview">Bill preview will appear here.</div>
+        <div class="btn-group mt-15">
+            <button class="btn btn-primary" onclick="printBill()">🖨️ Print</button>
+            <button class="btn btn-success" onclick="closeBillModal()">✔ Done</button>
+        </div>
+    </div>
+</div>
+
+<!-- Notification -->
+<div id="notification" class="notification"></div>
+
+<script>
+    // ========== DATA STORE ==========
+    let items = [];
+    let billItems = [];
+    let nextId = 1;
+
+    // Load from localStorage
+    function loadData() {
+        const saved = localStorage.getItem('grocery_items');
+        if (saved) {
+            items = JSON.parse(saved);
+            nextId = items.length > 0 ? Math.max(...items.map(i => i.id)) + 1 : 1;
+        }
+        renderItems();
+        renderBillSelect();
+        updateStats();
+    }
+
+    function saveData() {
+        localStorage.setItem('grocery_items', JSON.stringify(items));
+    }
+
+    // ========== NOTIFICATION ==========
+    function notify(msg, isError = false) {
+        const el = document.getElementById('notification');
+        el.textContent = msg;
+        el.className = 'notification' + (isError ? ' error' : '');
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    // ========== ITEM CRUD ==========
+    function saveItem() {
+        const name = document.getElementById('itemName').value.trim();
+        const category = document.getElementById('itemCategory').value;
+        const price = parseFloat(document.getElementById('itemPrice').value);
+        const editId = document.getElementById('editId').value;
+
+        if (!name) { notify('Please enter item name.', true); return; }
+        if (isNaN(price) || price < 0) { notify('Please enter a valid price.', true); return; }
+
+        if (editId) {
+            // Edit mode
+            const idx = items.findIndex(i => i.id == editId);
+            if (idx !== -1) {
+                items[idx] = { ...items[idx], name, category, price };
+                notify(`"${name}" updated successfully!`);
+            }
+            resetForm();
+        } else {
+            // Add mode
+            const newItem = { id: nextId++, name, category, price };
+            items.push(newItem);
+            notify(`"${name}" added successfully!`);
+        }
+
+        saveData();
+        renderItems();
+        renderBillSelect();
+        updateStats();
+    }
+
+    function editItem(id) {
+        const item = items.find(i => i.id === id);
+        if (!item) return;
+
+        document.getElementById('itemName').value = item.name;
+        document.getElementById('itemCategory').value = item.category;
+        document.getElementById('itemPrice').value = item.price;
+        document.getElementById('editId').value = item.id;
+
+        document.querySelector('.btn-primary').textContent = '💾 Update Item';
+        document.getElementById('cancelEditBtn').style.display = 'inline-block';
+        document.querySelector('.card h2 span').textContent = '✏️';
+        document.querySelector('.card h2').childNodes[1].textContent = ' Edit Item';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteItem(id) {
+        if (!confirm('Delete this item?')) return;
+        const item = items.find(i => i.id === id);
+        items = items.filter(i => i.id !== id);
+        // Also remove from current bill if present
+        billItems = billItems.filter(b => b.id !== id);
+        saveData();
+        renderItems();
+        renderBillSelect();
+        renderBill();
+        updateStats();
+        notify(`"${item ? item.name : 'Item'}" deleted.`);
+    }
+
+    function resetForm() {
+        document.getElementById('itemName').value = '';
+        document.getElementById('itemCategory').value = 'Grains';
+        document.getElementById('itemPrice').value = '';
+        document.getElementById('editId').value = '';
+        document.querySelector('.btn-primary').textContent = '➕ Add Item';
+        document.getElementById('cancelEditBtn').style.display = 'none';
+        document.querySelector('.card h2 span').textContent = '📦';
+        document.querySelector('.card h2').childNodes[1].textContent = ' Manage Grocery Items';
+    }
+
+    // ========== RENDER ITEMS TABLE ==========
+    function renderItems() {
+        const tbody = document.getElementById('itemTableBody');
+        const count = document.getElementById('itemCount');
+
+        if (items.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="empty-msg">No items added yet. Use the form to add groceries.</td></tr>';
+            count.textContent = '0';
+            return;
+        }
+
+        count.textContent = items.length;
+        tbody.innerHTML = items.map(item => `
+            <tr>
+                <td><strong>${item.name}</strong></td>
+                <td><span class="tag">${item.category}</span></td>
+                <td>₹${item.price.toFixed(2)}</td>
+                <td>
+                    <div class="action-icons">
+                        <button class="edit" onclick="editItem(${item.id})" title="Edit">✏️</button>
+                        <button class="delete" onclick="deleteItem(${item.id})" title="Delete">🗑️</button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    // ========== BILL SELECT DROPDOWN ==========
+    function renderBillSelect() {
+        const select = document.getElementById('billItemSelect');
+        select.innerHTML = '<option value="">— Select Item —</option>' +
+            items.map(i => `<option value="${i.id}">${i.name} (₹${i.price.toFixed(2)})</option>`).join('');
+    }
+
+    // ========== BILLING ==========
+    function addToBill() {
+        const id = parseInt(document.getElementById('billItemSelect').value);
+        const qty = parseInt(document.getElementById('billQty').value) || 1;
+
+        if (!id) { notify('Please select an item.', true); return; }
+        if (qty < 1) { notify('Quantity must be at least 1.', true); return; }
+
+        const item = items.find(i => i.id === id);
+        if (!item) { notify('Item not found.', true); return; }
+
+        const existing = billItems.find(b => b.id === id);
+        if (existing) {
+            existing.qty += qty;
+        } else {
+            billItems.push({ id: item.id, name: item.name, price: item.price, qty });
+        }
+
+        notify(`"${item.name}" x${qty} added to bill.`);
+        renderBill();
+    }
+
+    function removeBillItem(id) {
+        billItems = billItems.filter(b => b.id !== id);
+        renderBill();
+    }
+
+    function updateBillQty(id, newQty) {
+        const bi = billItems.find(b => b.id === id);
+        if (bi) {
+            bi.qty = Math.max(1, parseInt(newQty) || 1);
+            renderBill();
+        }
+    }
+
+    function renderBill() {
+        const tbody = document.getElementById('billTableBody');
+        const summary = document.getElementById('billSummary');
+
+        if (billItems.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="empty-msg">No items in bill. Add items above.</td></tr>';
+            summary.style.display = 'none';
+            return;
+        }
+
+        let subtotal = 0;
+        let totalQty = 0;
+
+        tbody.innerHTML = billItems.map(b => {
+            const lineTotal = b.price * b.qty;
+            subtotal += lineTotal;
+            totalQty += b.qty;
+            return `
+                <tr>
+                    <td><strong>${b.name}</strong><br><span style="font-size:11px;color:#888;">₹${b.price.toFixed(2)}/unit</span></td>
+                    <td>
+                        <input type="number" class="qty-input" value="${b.qty}" min="1"
+                               onchange="updateBillQty(${b.id}, this.value)" style="width:55px;">
+                    </td>
+                    <td>₹${b.price.toFixed(2)}</td>
+                    <td>₹${lineTotal.toFixed(2)}</td>
+                    <td><button class="btn btn-danger btn-sm" onclick="removeBillItem(${b.id})">✕</button></td>
+                </tr>
+            `;
+        }).join('');
+
+        const discountPct = parseFloat(document.getElementById('discountInput').value) || 0;
+        const discountAmt = subtotal * (discountPct / 100);
+        const grandTotal = subtotal - discountAmt;
+
+        document.getElementById('subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+        document.getElementById('discountPct').textContent = discountPct;
+        document.getElementById('discountAmt').textContent = `-₹${discountAmt.toFixed(2)}`;
+        document.getElementById('grandTotal').textContent = `₹${grandTotal.toFixed(2)}`;
+        document.getElementById('totalQtyBill').textContent = totalQty;
+
+        summary.style.display = 'block';
+    }
+
+    function clearBill() {
+        if (billItems.length === 0) return;
+        if (!confirm('Clear all items from bill?')) return;
+        billItems = [];
+        renderBill();
+        notify('Bill cleared.');
+    }
+
+    // Update bill when discount changes
+    document.getElementById('discountInput').addEventListener('input', renderBill);
+
+    // ========== GENERATE BILL ==========
+    function generateBill() {
+        if (billItems.length === 0) {
+            notify('Add at least one item to the bill.', true);
+            return;
+        }
+
+        const customer = document.getElementById('customerName').value.trim() || 'Walk-in Customer';
+        const date = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+        const discountPct = parseFloat(document.getElementById('discountInput').value) || 0;
+
+        let subtotal = 0;
+        let lines = billItems.map(b => {
+            const t = b.price * b.qty;
+            subtotal += t;
+            return `  ${b.name.padEnd(20)} x${b.qty}   ₹${b.price.toFixed(2)}   ₹${t.toFixed(2)}`;
+        }).join('\n');
+
+        const discountAmt = subtotal * (discountPct / 100);
+        const grandTotal = subtotal - discountAmt;
+
+        // Generate bill number
+        const billNo = 'BILL-' + Date.now().toString(36).toUpperCase();
+
+        const billText = `
+╔══════════════════════════════════════╗
+║        🛒 GROCERY MART              ║
+║    Fresh & Quality Groceries         ║
+╠══════════════════════════════════════╣
+║ Bill No : ${billNo.padEnd(25)}║
+║ Date    : ${date.padEnd(25)}║
+║ Customer: ${customer.padEnd(25)}║
+╠══════════════════════════════════════╣
+${lines}
+╠══════════════════════════════════════╣
+║ Subtotal          ₹${subtotal.toFixed(2).padStart(10)}║
+║ Discount (${discountPct}%)        -₹${discountAmt.toFixed(2).padStart(8)}║
+║──────────────────────────────────────║
+║ GRAND TOTAL       ₹${grandTotal.toFixed(2).padStart(10)}║
+╚══════════════════════════════════════╝
+           Thank you, visit again!
+`;
+
+        document.getElementById('billPreview').textContent = billText;
+        document.getElementById('billModal').classList.add('active');
+    }
+
+    function closeBillModal() {
+        document.getElementById('billModal').classList.remove('active');
+    }
+
+    function printBill() {
+        const content = document.getElementById('billPreview').textContent;
+        const win = window.open('', '', 'width=400,height=600');
+        win.document.write(`
+            <html><head><title>Print Bill</title>
+            <style>
+                body { font-family: 'Courier New', monospace; white-space: pre-wrap; padding: 20px; font-size: 13px; }
+                @media print { body { margin: 0; padding: 15px; } }
+            </style></head><body>${content}</body></html>
+        `);
+        win.document.close();
+        win.focus();
+        setTimeout(() => { win.print(); }, 300);
+    }
+
+    // ========== STATS ==========
+    function updateStats() {
+        document.getElementById('statItems').textContent = items.length;
+
+        const cats = new Set(items.map(i => i.category));
+        document.getElementById('statCategories').textContent = cats.size;
+
+        const avg = items.length > 0 ? items.reduce((s, i) => s + i.price, 0) / items.length : 0;
+        document.getElementById('statAvgPrice').textContent = `₹${avg.toFixed(2)}`;
+    }
+
+    // ========== INIT ==========
+    loadData();
+</script>
+
+</body>
+</html>

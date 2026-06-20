@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RK Store - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0f1a;
+            color: #fff;
+            overflow-x: hidden;
+            perspective: 1200px;
+        }
+
+        /* ===== ANIMATED 3D BACKGROUND ===== */
+        .bg-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-3d .sphere {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: floatSphere 12s ease-in-out infinite alternate;
+        }
+
+        .bg-3d .sphere:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #ff6b35, #d63031);
+            top: -10%;
+            left: -5%;
+            animation-duration: 14s;
+        }
+
+        .bg-3d .sphere:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #0984e3, #6c5ce7);
+            bottom: -10%;
+            right: -5%;
+            animation-duration: 16s;
+            animation-delay: -5s;
+        }
+
+        .bg-3d .sphere:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #00b894, #00cec9);
+            top: 40%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-duration: 18s;
+            animation-delay: -8s;
+        }
+
+        @keyframes floatSphere {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(30px, -40px) scale(1.1) rotate(120deg); }
+            66% { transform: translate(-20px, 30px) scale(0.9) rotate(240deg); }
+            100% { transform: translate(20px, -20px) scale(1.05) rotate(360deg); }
+        }
+
+        /* ===== GRID OVERLAY ===== */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-wrapper {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(11, 15, 26, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            transform-style: preserve-3d;
+            transform: translateZ(50px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #ff6b35, #d63031);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(214, 48, 49, 0.35);
+            transform: rotateX(10deg) rotateY(-10deg);
+            transition: transform 0.4s ease;
+        }
+
+        .logo-icon:hover {
+            transform: rotateX(0deg) rotateY(0deg) scale(1.08);
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #b2bec3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            background: linear-gradient(135deg, #ff6b35, #d63031);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.7);
+            font-weight: 500;
+            font-size: 15px;
+            transition: 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff6b35, #d63031);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #fff;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, #ff6b35, #d63031);
+            padding: 10px 28px;
+            border-radius: 50px;
+            color: #fff !important;
+            font-weight: 600 !important;
+            box-shadow: 0 5px 25px rgba(214, 48, 49, 0.3);
+            transition: 0.3s !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(214, 48, 49, 0.5);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 50px 60px;
+            gap: 40px;
+            transform-style: preserve-3d;
+        }
+
+        .hero-left {
+            flex: 1;
+            max-width: 620px;
+            transform: translateZ(80px);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,107,53,0.12);
+            border: 1px solid rgba(255,107,53,0.25);
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #ff6b35;
+            margin-bottom: 25px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #ff6b35;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 18px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #ff6b35, #d63031, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero h1 .outline {
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 1.5px #fff;
+            background: none;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+            margin-bottom: 35px;
+            max-width: 520px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, #ff6b35, #d63031);
+            border: none;
+            border-radius: 60px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 8px 35px rgba(214, 48, 49, 0.35);
+            transition: 0.3s;
+            transform: translateZ(30px);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) translateZ(40px);
+            box-shadow: 0 14px 50px rgba(214, 48, 49, 0.5);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 60px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+            transform: translateZ(20px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-4px) translateZ(30px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        /* ===== 3D CARD GRID ===== */
+        .hero-right {
+            flex: 1;
+            max-width: 520px;
+            transform-style: preserve-3d;
+            transform: translateZ(60px) rotateY(-5deg);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            position: relative;
+        }
+
+        .card-3d {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 25px 20px;
+            transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-3d::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,107,53,0.08), transparent);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .card-3d:hover::before {
+            opacity: 1;
+        }
+
+        .card-3d:hover {
+            transform: translateZ(40px) rotateX(3deg) rotateY(3deg);
+            border-color: rgba(255,107,53,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .card-3d:nth-child(1) { transform: translateZ(20px); }
+        .card-3d:nth-child(2) { transform: translateZ(40px) translateY(-15px); }
+        .card-3d:nth-child(3) { transform: translateZ(30px) translateX(10px); }
+        .card-3d:nth-child(4) { transform: translateZ(50px) translateY(-20px); }
+
+        .card-3d .icon {
+            font-size: 38px;
+            margin-bottom: 14px;
+            display: inline-block;
+            transform: translateZ(20px);
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+        }
+
+        .card-3d h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            transform: translateZ(15px);
+        }
+
+        .card-3d p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.5;
+            transform: translateZ(10px);
+        }
+
+        .card-3d .glow {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,107,53,0.15), transparent);
+            top: -20px;
+            right: -20px;
+            pointer-events: none;
+        }
+
+        /* Floating decoration */
+        .float-ring {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 1px solid rgba(255,107,53,0.08);
+            border-radius: 50%;
+            top: -30px;
+            right: -50px;
+            animation: spin 20s linear infinite;
+            pointer-events: none;
+        }
+
+        .float-ring-2 {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border: 1px solid rgba(108,92,231,0.08);
+            border-radius: 50%;
+            bottom: 10px;
+            left: -40px;
+            animation: spin 25s linear infinite reverse;
+            pointer-events: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===== FEATURES BAR ===== */
+        .features-bar {
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: rgba(11,15,26,0.5);
+            backdrop-filter: blur(15px);
+            transform: translateZ(30px);
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .feature-item .fi-icon {
+            font-size: 22px;
+            opacity: 0.7;
+        }
+
+        .feature-item strong {
+            color: #fff;
+        }
+
+        /* ===== MOUSE PARALLAX ===== */
+        .parallax-layer {
+            transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 30px 50px;
+            }
+
+            .hero-left {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                margin: 0 auto 35px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-right {
+                max-width: 450px;
+                margin: 0 auto;
+                transform: translateZ(30px) rotateY(0deg);
+            }
+
+            .navbar {
+                padding: 15px 25px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .features-bar {
+                padding: 20px 25px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero-right {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .card-3d:nth-child(2),
+            .card-3d:nth-child(4) {
+                transform: translateZ(20px) translateY(0px);
+            }
+
+            .nav-links a:not(.nav-cta) {
+                display: none;
+            }
+
+            .navbar {
+                justify-content: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 14px 28px;
+                font-size: 14px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0b0f1a; }
+        ::-webkit-scrollbar-thumb { background: #ff6b35; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 3D BACKGROUND ===== -->
+    <div class="bg-3d">
+        <div class="sphere"></div>
+        <div class="sphere"></div>
+        <div class="sphere"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <!-- ===== MAIN WRAPPER ===== -->
+    <div class="main-wrapper" id="mainWrapper">
+
+        <!-- ===== NAVBAR ===== -->
+        <nav class="navbar parallax-layer" data-speed="0.02">
+            <a href="#" class="logo">
+                <div class="logo-icon">RK</div>
+                <div class="logo-text">RK <span>Store</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Deals</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#" class="nav-cta">Get Started →</a></li>
+            </ul>
+        </nav>
+
+        <!-- ===== HERO ===== -->
+        <section class="hero">
+
+            <div class="hero-left parallax-layer" data-speed="0.04">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Fresh Groceries Delivered
+                </div>
+
+                <h1>
+                    Fresh &amp; <span class="highlight">Quality</span><br>
+                    Groceries at <span class="outline">Your Doorstep</span>
+                </h1>
+
+                <p>
+                    RK Store brings you the freshest fruits, vegetables, dairy, grains &amp; more 
+                    straight from farm to table. Shop smart, eat fresh, save more.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">
+                        🛒 Shop Now
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    <a href="#" class="btn-secondary">
+                        ▶ Watch Demo
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-right parallax-layer" data-speed="0.06">
+                <div class="float-ring"></div>
+                <div class="float-ring-2"></div>
+
+                <div class="card-3d">
+                    <div class="glow"></div>
+                    <div class="icon">🥬</div>
+                    <h3>Fresh Produce</h3>
+                    <p>Farm-fresh vegetables &amp; fruits delivered daily.</p>
+                </div>
+
+                <div class="card-3d">
+                    <div class="glow"></div>
+                    <div class="icon">🧀</div>
+                    <h3>Dairy &amp; Eggs</h3>
+                    <p>Pure, organic dairy products straight from local farms.</p>
+                </div>
+
+                <div class="card-3d">
+                    <div class="glow"></div>
+                    <div class="icon">🌾</div>
+                    <h3>Grains &amp; Spices</h3>
+                    <p>Premium quality rice, wheat, pulses &amp; aromatic spices.</p>
+                </div>
+
+                <div class="card-3d">
+                    <div class="glow"></div>
+                    <div class="icon">🏷️</div>
+                    <h3>Best Prices</h3>
+                    <p>Daily discounts &amp; special combo offers just for you.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===== FEATURES BAR ===== -->
+        <div class="features-bar parallax-layer" data-speed="0.01">
+            <div class="feature-item">
+                <span class="fi-icon">🚚</span>
+                <span><strong>Free Delivery</strong> on orders above ₹499</span>
+            </div>
+            <div class="feature-item">
+                <span class="fi-icon">🛡️</span>
+                <span><strong>100% Fresh</strong> quality guaranteed</span>
+            </div>
+            <div class="feature-item">
+                <span class="fi-icon">⏱️</span>
+                <span><strong>Same-Day</strong> delivery in select areas</span>
+            </div>
+            <div class="feature-item">
+                <span class="fi-icon">💳</span>
+                <span><strong>Secure</strong> payment options</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== MOUSE PARALLAX SCRIPT ===== -->
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+            document.querySelectorAll('.parallax-layer').forEach(el => {
+                const speed = parseFloat(el.dataset.speed) || 0.03;
+                const moveX = x * 40 * speed;
+                const moveY = y * 40 * speed;
+
+                if (el.classList.contains('hero-right')) {
+                    el.style.transform = `
+                        translateZ(60px)
+                        rotateY(${-5 + moveX * 0.5}deg)
+                        translateX(${moveX}px)
+                        translateY(${moveY}px)
+                    `;
+                } else if (el.classList.contains('card-3d')) {
+                    // handled individually below
+                } else {
+                    el.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                }
+            });
+
+            // Individual card 3D tilt
+            document.querySelectorAll('.card-3d').forEach((card, i) => {
+                const rect = card.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const dx = (e.clientX - cx) / rect.width;
+                const dy = (e.clientY - cy) / rect.height;
+                const tiltX = dy * 8;
+                const tiltY = dx * -8;
+
+                card.style.transform = `
+                    perspective(600px)
+                    rotateX(${tiltX}deg)
+                    rotateY(${tiltY}deg)
+                    translateZ(${20 + i * 10}px)
+                    scale3d(1.02, 1.02, 1.02)
+                `;
+            });
+        });
+
+        // Reset card transforms on mouse leave
+        document.addEventListener('mouseleave', () => {
+            document.querySelectorAll('.card-3d').forEach((card, i) => {
+                card.style.transform = `
+                    perspective(600px)
+                    rotateX(0deg)
+                    rotateY(0deg)
+                    translateZ(${20 + i * 10}px)
+                    scale3d(1, 1, 1)
+                `;
+            });
+        });
+
+        // Smooth load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.card-3d').forEach((card, i) => {
+                card.style.transition = 'transform 0.3s cubic-bezier(0.23, 1, 0.32, 1)';
+            });
+            document.querySelector('.hero-left').style.opacity = '1';
+        });
+    </script>
+
+</body>
+</html>

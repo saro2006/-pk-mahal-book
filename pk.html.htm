@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Periyakarungu Mahal | Elite 3D Booking Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght=700&family=Plus+Jakarta+Sans:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: radial-gradient(circle at 50% 0%, #111827 0%, #030712 100%);
+            perspective: 1200px; /* Activates 3D space depth for the layout */
+        }
+        .font-royal { font-family: 'Cinzel Decorative', serif; }
+        
+        /* 3D Kinetic Transformation Utilities */
+        .perspective-card-container {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .perspective-card-container:hover {
+            transform: rotateX(6deg) rotateY(-4deg) translateY(-8px);
+        }
+        .layer-3d-depth-gold {
+            transform: translateZ(40px);
+            text-shadow: 0 15px 25px rgba(234, 179, 8, 0.35);
+        }
+        .layer-3d-depth-sub {
+            transform: translateZ(25px);
+        }
+        .glass-panel-3d {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen pb-16">
+
+    <!-- PLATFORM NAVIGATION CORE -->
+    <nav class="bg-slate-950/80 border-b border-white/5 sticky top-0 z-50 px-6 py-4 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-amber-500 animate-pulse shadow-[0_0_15px_rgba(234,179,8,1)]"></div>
+                <span class="font-royal text-sm tracking-widest text-amber-400 font-bold">PERIYAKARUNGU MAHAL</span>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-900/90 p-1 rounded-xl border border-white/5 font-mono text-xs">
+                <button onclick="routeTo('home')" id="nav-home" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold transition-all shadow-md">3D Home</button>
+                <button onclick="routeTo('customer')" id="nav-customer" class="px-4 py-2 rounded-lg text-slate-400 hover:text-white transition-all">Booking Deck</button>
+                <button onclick="routeTo('admin')" id="nav-admin" class="px-4 py-2 rounded-lg text-slate-400 hover:text-white transition-all">Control Tower</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT WRAPPER HUB -->
+    <main class="max-w-7xl mx-auto px-4 mt-12">
+
+        <!-- ========================================== -->
+        <!--  VIEWPORT 1: IMMERSIVE 3D EXPERENTIAL HOME -->
+        <!-- ========================================== -->
+        <div id="view-home" class="space-y-16 transition-all duration-300">
+            
+            <!-- Isometric/Perspective 3D Hero Structure Block -->
+            <div class="perspective-card-container w-full relative">
+                <div class="glass-panel-3d rounded-[2.5rem] p-8 md:p-20 relative overflow-hidden flex flex-col justify-center items-center text-center min-h-[520px]">
+                    
+                    <!-- Decorative Background Matrix Vector Grid Line Art -->
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(245,158,11,0.08)_0%,_transparent_65%)]"></div>
+                    <div class="absolute inset-0 opacity-10 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,_transparent_1px),_linear-gradient(90deg,_rgba(255,255,255,0.05)_1px,_transparent_1px)] bg-[size:32px_32px]"></div>
+
+                    <p class="layer-3d-depth-sub text-xs font-mono tracking-[0.4em] text-amber-500 uppercase font-bold mb-4">Alangulam, Ramanadhapuram | 623533</p>
+                    
+                    <h1 class="layer-3d-depth-gold font-royal text-4xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-b from-yellow-100 via-amber-400 to-amber-600 tracking-wider mb-6 drop-shadow-2xl">
+                        PERIYAKARUNGU<br>MAHAL
+                    </h1>
+                    
+                    <p class="layer-3d-depth-sub text-slate-400 text-sm md:text-base max-w-2xl mx-auto font-light leading-relaxed mb-8">
+                        Experience spaces operating in multi-dimensional design paradigms. Explore our ground and structural first-floor premium marriage architectures engineered for luxurious events.
+                    </p>
+
+                    <div class="layer-3d-depth-sub flex flex-col items-center gap-4">
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <button onclick="routeTo('customer')" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-xs uppercase tracking-widest font-mono rounded-xl transition-all transform hover:scale-105 shadow-xl shadow-amber-500/20">
+                                Launch Booking Deck
+                            </button>
+                            <button onclick="routeTo('admin')" class="px-8 py-4 bg-slate-900/80 border border-white/10 hover:border-amber-500/30 text-slate-200 text-xs uppercase tracking-widest font-mono rounded-xl transition-colors">
+                                Admin Login
+                            </button>
+                        </div>
+                        <!-- Explicit Quick Connect Feature Link -->
+                        <div class="mt-2 p-3 bg-white/5 border border-white/10 rounded-xl text-xs font-mono max-w-sm text-center">
+                            📞 Immediate Dispatch Line: <a href="tel:7373817389" class="text-amber-400 hover:underline font-bold tracking-wider">7373817389</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D Dimensional Architectural Showcase Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Floor Card 1 -->
+                <div class="perspective-card-container group">
+                    <div class="glass-panel-3d rounded-3xl p-8 space-y-6 relative overflow-hidden transition-all group-hover:border-amber-500/30">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-amber-500/10 border border-amber-500/20 text-amber-400 px-3 py-1 rounded-lg text-xs font-mono tracking-widest uppercase font-bold">LEVEL 01</div>
+                            <span class="text-xs text-slate-500 font-mono">EST. 2026</span>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-royal text-2xl text-white font-bold tracking-wide">GROUND FLOOR DECK</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed font-light">
+                                Massive open-layout configurations mapped directly with connected elite catering wings and ultra-high ceiling dimensions designed for heavy guest volumes.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between text-xs font-mono text-slate-500">
+                            <span>Capacity: 1200+ Seats</span>
+                            <span class="text-emerald-400 font-bold">Active Grid Online</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floor Card 2 -->
+                <div class="perspective-card-container group">
+                    <div class="glass-panel-3d rounded-3xl p-8 space-y-6 relative overflow-hidden transition-all group-hover:border-indigo-500/30">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 px-3 py-1 rounded-lg text-xs font-mono tracking-widest uppercase font-bold">LEVEL 02</div>
+                            <span class="text-xs text-slate-500 font-mono">EST. 2026</span>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-royal text-2xl text-white font-bold tracking-wide">FIRST FLOOR PLATFORM</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed font-light">
+                                Built with panoramic scenic viewpoints, glass facades, luxury staging architecture, and centralized private air-conditioned premium suites.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between text-xs font-mono text-slate-500">
+                            <span>Capacity: 800+ Seats</span>
+                            <span class="text-indigo-400 font-bold">Active Grid Online</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ========================================== -->
+        <!--    VIEWPORT 2: CUSTOMER SCHEDULING CALENDAR -->
+        <!-- ========================================== -->
+        <div id="view-customer" class="hidden max-w-5xl mx-auto transition-all duration-300">
+            
+            <!-- Auth Form Card Container -->
+            <div id="customer-gatekeeper" class="glass-panel-3d max-w-md mx-auto rounded-3xl p-8 space-y-6">
+                <div class="text-center space-y-1">
+                    <h2 class="text-xl font-bold text-white font-royal tracking-wider">Access Node Validation</h2>
+                    <p class="text-xs text-slate-400 font-mono">Submit your profile parameters</p>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] uppercase font-mono tracking-widest text-slate-500 mb-1">Full Customer Name</label>
+                        <input type="text" id="input-customer-name" class="w-full bg-slate-950/80 border border-white/10 text-white font-mono rounded-xl p-3.5 text-sm tracking-wide focus:outline-none focus:border-amber-500 transition-colors" placeholder="e.g. Ananth Kumar">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase font-mono tracking-widest text-slate-500 mb-1">Mobile Line Identification</label>
+                        <!-- Phone Pre-populated with user parameter '7373817389' -->
+                        <input type="tel" id="input-customer-phone" class="w-full bg-slate-950/80 border border-white/10 text-white font-mono rounded-xl p-3.5 text-sm tracking-widest focus:outline-none focus:border-amber-500 transition-colors" placeholder="e.g. 7373817389" value="7373817389">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase font-mono tracking-widest text-slate-500 mb-1">Base Location / Town / City</label>
+                        <input type="text" id="input-customer-place" class="w-full bg-slate-950/80 border border-white/10 text-white font-mono rounded-xl p-3.5 text-sm tracking-wide focus:outline-none focus:border-amber-500 transition-colors" placeholder="e.g. Ramanadhapuram">
+                    </div>
+                    <button onclick="unlockCustomerPortal()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold py-3.5 rounded-xl text-xs uppercase tracking-widest font-mono transition-all transform active:scale-95 shadow-lg shadow-amber-500/10">
+                        Synchronize Matrix Calendar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Scheduling Engine Framework (Hidden Default) -->
+            <div id="customer-workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Floor Selection Deck Left Block -->
+                <div class="lg:col-span-4 glass-panel-3d rounded-2xl p-6 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <div class="border-b border-white/5 pb-4 space-y-1">
+                            <div><span class="text-[9px] font-mono uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded-md">Live Sync Secure</span></div>
+                            <p class="text-sm font-bold text-white font-mono mt-2" id="label-active-session-name">---</p>
+                            <p class="text-xs text-slate-300 font-mono" id="label-active-session-phone">---</p>
+                            <p class="text-xs text-slate-400 font-mono" id="label-active-session-place">---</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="block text-[10px] uppercase font-mono tracking-widest text-slate-500">Target Level Scope</label>
+                            <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                                <button onclick="setCustomerFloor('ground')" id="btn-cust-ground" class="p-3 font-bold rounded-xl border transition-all text-center bg-amber-500 text-slate-950 border-amber-500 shadow-lg shadow-amber-500/10">Ground Floor</button>
+                                <button onclick="setCustomerFloor('first')" id="btn-cust-first" class="p-3 font-bold rounded-xl border transition-all text-center bg-slate-950/60 text-slate-400 border-white/5 hover:border-white/10">First Floor</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/60 border border-white/5 rounded-xl p-4 text-xs font-mono space-y-2 text-slate-400">
+                            <span class="text-white font-bold block mb-1">Grid Color Parameters:</span>
+                            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded bg-emerald-500/20 border border-emerald-500 text-emerald-400 block"></span> Available Open Slot (Green)</div>
+                            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded bg-slate-900 border border-white/5 text-slate-700 block line-through"></span> Booked out (Vanish/Disabled)</div>
+                        </div>
+                    </div>
+
+                    <button onclick="exitCustomerSession()" class="w-full py-2 bg-slate-950 border border-white/5 hover:border-red-500/20 text-slate-500 hover:text-red-400 transition-all rounded-xl text-[10px] font-mono uppercase tracking-widest">Exit Profile Data</button>
+                </div>
+
+                <!-- Calendar Content View Block -->
+                <div class="lg:col-span-8 glass-panel-3d rounded-2xl p-6 space-y-6">
+                    <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-white tracking-wide font-royal">SYSTEM DATA GRID CALENDAR</h3>
+                            <p class="text-xs text-slate-400 font-mono">Level Allocation Focus: <span id="label-cust-floor-view" class="text-amber-400 capitalize font-bold">ground</span></p>
+                        </div>
+                        <span class="text-xs font-mono bg-slate-950 text-slate-400 px-3 py-1 rounded-lg border border-white/5">June 2026</span>
+                    </div>
+
+                    <!-- Week Label Row -->
+                    <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">
+                        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                    </div>
+
+                    <!-- Main Dynamic Grid Injection Node -->
+                    <div class="grid grid-cols-7 gap-2" id="injector-customer-calendar">
+                        <!-- Rendered elements -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ========================================== -->
+        <!--  VIEWPORT 3: COMPREHENSIVE ADMIN OPERATIONS-->
+        <!-- ========================================== -->
+        <div id="view-admin" class="hidden max-w-6xl mx-auto transition-all duration-300">
+            
+            <!-- Guard Gate Authorization Block -->
+            <div id="admin-gatekeeper" class="glass-panel-3d max-w-md mx-auto rounded-3xl p-8 space-y-6">
+                <div class="text-center space-y-1">
+                    <h2 class="text-xl font-bold text-white font-royal tracking-wider">Control Tower Handshake</h2>
+                    <p class="text-xs text-slate-400 font-mono">Input credentials (ID: pk2006 | Key: pk@2020)</p>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] uppercase font-mono tracking-widest text-slate-500 mb-1">Terminal ID</label>
+                        <!-- Left blank by explicit instruction - input box type text -->
+                        <input type="text" id="input-admin-id" class="w-full bg-slate-950/80 border border-white/10 text-white font-mono rounded-xl p-3 text-sm tracking-wider focus:outline-none focus:border-amber-500" placeholder="e.g. pk2006">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase font-mono tracking-widest text-slate-500 mb-1">System Cipher Token</label>
+                        <!-- Password hidden masking applied natively via system type password element -->
+                        <input type="password" id="input-admin-pass" class="w-full bg-slate-950/80 border border-white/10 text-white font-mono rounded-xl p-3 text-sm tracking-wider focus:outline-none focus:border-amber-500" placeholder="••••••••">
+                    </div>
+                    <button onclick="unlockAdminTerminal()" class="w-full bg-amber-500 text-slate-950 font-bold py-3.5 rounded-xl text-xs uppercase tracking-widest font-mono transition-all transform active:scale-95 shadow-lg shadow-amber-500/10">
+                        Authorize Infrastructure Access
+                    </button>
+                </div>
+            </div>
+
+            <!-- Secured Admin Matrix Board Container (Hidden Default) -->
+            <div id="admin-workspace" class="hidden space-y-8">
+                
+                <!-- Incoming Realtime Client Pipeline Alerts Stream -->
+                <div class="glass-panel-3d rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                        <div>
+                            <h3 class="text-md font-bold text-white tracking-wide">Automatic Sync Input Streams</h3>
+                            <p class="text-xs text-slate-500 font-mono">Pending validation requests showing verified customer parameters</p>
+                        </div>
+                        <button onclick="lockAdminTerminal()" class="text-xs font-mono text-red-400 border border-red-500/20 bg-red-500/5 px-3 py-1.5 rounded-xl hover:bg-red-500/10 transition-colors">Lock Terminal</button>
+                    </div>
+
+                    <!-- Pipeline Table Element -->
+                    <div class="bg-slate-950/80 border border-white/5 rounded-xl overflow-hidden">
+                        <table class="w-full text-left text-xs font-mono">
+                            <thead class="bg-slate-900/60 border-b border-white/5 text-slate-400">
+                                <tr>
+                                    <th class="p-4">Customer Name</th>
+                                    <th class="p-4">Mobile Number</th>
+                                    <th class="p-4">Geographic Place</th>
+                                    <th class="p-4">Requested Floor</th>
+                                    <th class="p-4">Target Calendar Date</th>
+                                    <th class="p-4 text-center">Pipeline Handlers</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/5" id="table-injector-pending-rows">
+                                <!-- Elements generated sequentially at runtime -->
+                            </tbody>
+                        </table>
+                        <div id="placeholder-admin-empty" class="py-12 text-center text-xs text-slate-500 italic font-mono">
+                            Zero stream activity identified inside tracking channels.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Master Calendar Database Ledger Logs Archive -->
+                <div class="glass-panel-3d rounded-2xl p-6 space-y-6">
+                    <div>
+                        <h3 class="text-md font-bold text-white tracking-wide">Master Calendar Ledger Records</h3>
+                        <p class="text-xs text-slate-500 font-mono">Manage confirmed bookings with phone, name, and geographic metrics retained</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Ground Floor Dashboard Ledger List -->
+                        <div class="bg-slate-950/80 border border-white/5 rounded-xl p-4 space-y-3">
+                            <span class="text-xs text-amber-400 font-mono font-bold block border-b border-white/5 pb-2">🏠 Level 01 Ground Floor Master Grid</span>
+                            <ul id="ledger-list-ground" class="space-y-2 max-h-60 overflow-y-auto pr-1 text-xs font-mono">
+                                <!-- Generated list items -->
+                            </ul>
+                        </div>
+
+                        <!-- First Floor Dashboard Ledger List -->
+                        <div class="bg-slate-950/80 border border-white/5 rounded-xl p-4 space-y-3">
+                            <span class="text-xs text-indigo-400 font-mono font-bold block border-b border-white/5 pb-2">🏢 Level 02 First Floor Master Grid</span>
+                            <ul id="ledger-list-first" class="space-y-2 max-h-60 overflow-y-auto pr-1 text-xs font-mono">
+                                <!-- Generated list items -->
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!--      INFRASTRUCTURE BACKEND APPLICATION JS   -->
+    <!-- ========================================== -->
+    <script>
+        // Centralized Global Reactive Database Simulation Layer Object Engine
+        let dataCore = {
+            // Seed entries with dummy verification telemetry for rich data visibility
+            booked: {
+                ground: [
+                    { date: "2026-06-05", name: "Murugan Pillai", phone: "9443120000", place: "Madurai" }, 
+                    { date: "2026-06-12", name: "Ananda Raj", phone: "7373817389", place: "Alangulam" }, 
+                    { date: "2026-06-18", name: "Syed Ibrahim", phone: "9842155601", place: "Paramakudi" }
+                ],
+                first: [
+                    { date: "2026-06-12", name: "Karthick Raja", phone: "9003561288", place: "Ramanadhapuram" }, 
+                    { date: "2026-06-20", name: "Meenakshi Sundaram", phone: "6380124451", place: "Karaikudi" }
+                ]
+            },
+            pendingPipeline: [] // Real-time array items: {id, name, phone, place, floor, date}
+        };
+
+        // Active State Tracking Context Variables
+        let sessionName = "";
+        let sessionPhone = "";
+        let sessionPlace = "";
+        let sessionFloorTarget = "ground"; // Mapped options: 'ground' | 'first'
+
+        const calendarYear = 2026;
+        const calendarMonthIndex = 5; // Fixed operational target sequence for June 2026
+
+        // Unified Viewport Interface Navigation Router
+        function routeTo(viewKeyId) {
+            const targets = ['home', 'customer', 'admin'];
+            targets.forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                document.getElementById(`nav-${t}`).className = "px-4 py-2 rounded-lg text-slate-400 hover:text-white transition-all";
+            });
+
+            // Engage explicit frame activation
+            document.getElementById(`view-${viewKeyId}`).classList.remove('hidden');
+            document.getElementById(`nav-${viewKeyId}`).className = "px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold transition-all shadow-md";
+
+            // Trigger updates matching rendering visibility rules
+            if(viewKeyId === 'customer' && sessionPhone !== "") {
+                syncCustomerCalendarInterface();
+            }
+            if(viewKeyId === 'admin' && document.getElementById('admin-gatekeeper').classList.contains('hidden')) {
+                syncAdminDashboardInterface();
+            }
+        }
+
+        // ==========================================
+        //  CUSTOMER INTERACTIVE CALENDAR METHODS
+        // ==========================================
+        function unlockCustomerPortal() {
+            const nameInput = document.getElementById('input-customer-name').value.trim();
+            const phoneInput = document.getElementById('input-customer-phone').value.trim();
+            const placeInput = document.getElementById('input-customer-place').value.trim();
+
+            if(nameInput.length === 0) {
+                alert("Validation Exception: Customer profile designation name parameter is required.");
+                return;
+            }
+            if(phoneInput.length < 10) {
+                alert("Validation Exception: A valid 10-digit mobile line sequence is mandatory.");
+                return;
+            }
+            if(placeInput.length === 0) {
+                alert("Validation Exception: Origin location parameter/place cannot be left blank.");
+                return;
+            }
+
+            sessionName = nameInput;
+            sessionPhone = phoneInput;
+            sessionPlace = placeInput;
+
+            document.getElementById('label-active-session-name').innerText = "👤 Name: " + sessionName;
+            document.getElementById('label-active-session-phone').innerText = "📞 Line: " + sessionPhone;
+            document.getElementById('label-active-session-place').innerText = "📍 Location: " + sessionPlace;
+
+            document.getElementById('customer-gatekeeper').classList.add('hidden');
+            document.getElementById('customer-workspace').classList.remove('hidden');
+            
+            syncCustomerCalendarInterface();
+        }
+
+        function exitCustomerSession() {
+            sessionName = "";
+            sessionPhone = "";
+            sessionPlace = "";
+            document.getElementById('input-customer-name').value = "";
+            document.getElementById('input-customer-place').value = "";
+            document.getElementById('customer-workspace').classList.add('hidden');
+            document.getElementById('customer-gatekeeper').classList.remove('hidden');
+        }
+
+        function setCustomerFloor(floorIdKey) {
+            sessionFloorTarget = floorIdKey;
+            
+            const btnG = document.getElementById('btn-cust-ground');
+            const btnF = document.getElementById('btn-cust-first');
+            const labelContext = document.getElementById('label-cust-floor-view');
+
+            if(floorIdKey === 'ground') {
+                btnG.className = "p-3 font-bold rounded-xl border transition-all text-center bg-amber-500 text-slate-950 border-amber-500 shadow-lg shadow-amber-500/10";
+                btnF.className = "p-3 font-bold rounded-xl border transition-all text-center bg-slate-950/60 text-slate-400 border-white/5 hover:border-white/10";
+                labelContext.innerText = "Ground Floor Deck";
+            } else {
+                btnF.className = "p-3 font-bold rounded-xl border transition-all text-center bg-amber-500 text-slate-950 border-amber-500 shadow-lg shadow-amber-500/10";
+                btnG.className = "p-3 font-bold rounded-xl border transition-all text-center bg-slate-950/60 text-slate-400 border-white/5 hover:border-white/10";
+                labelContext.innerText = "First Floor Platform";
+            }
+
+            syncCustomerCalendarInterface();
+        }
+
+        function syncCustomerCalendarInterface() {
+            const containerGrid = document.getElementById('injector-customer-calendar');
+            containerGrid.innerHTML = ""; // Hard clean runtime tree structure
+
+            const paddingOffset = new Date(calendarYear, calendarMonthIndex, 1).getDay();
+            const totalDaysCount = new Date(calendarYear, calendarMonthIndex + 1, 0).getDate();
+
+            // Render architectural spacing layouts alignment offsets
+            for(let i = 0; i < paddingOffset; i++) {
+                const voidCell = document.createElement('div');
+                voidCell.className = "h-12 bg-transparent";
+                containerGrid.appendChild(voidCell);
+            }
+
+            // Loop and compile precise transactional matrix days entries
+            for(let day = 1; day <= totalDaysCount; day++) {
+                const dateKeyStr = `${calendarYear}-${String(calendarMonthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                
+                const isAlreadyBooked = dataCore.booked[sessionFloorTarget].some(b => b.date === dateKeyStr);
+                const isStagedInPipeline = dataCore.pendingPipeline.some(p => p.date === dateKeyStr && p.floor === sessionFloorTarget);
+
+                if(isAlreadyBooked) {
+                    const disappearedBlock = document.createElement('div');
+                    disappearedBlock.className = "h-12 rounded-xl bg-slate-950/10 border border-white/5 text-slate-800 text-xs font-mono flex items-center justify-center line-through select-none opacity-20 cursor-not-allowed";
+                    disappearedBlock.innerText = day;
+                    containerGrid.appendChild(disappearedBlock);
+                    continue;
+                }
+
+                const dayButtonNode = document.createElement('button');
+                dayButtonNode.innerText = day;
+
+                if(isStagedInPipeline) {
+                    dayButtonNode.className = "h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold cursor-wait animate-pulse";
+                    dayButtonNode.title = "Allocating operational data streaming pipeline checks.";
+                } else {
+                    dayButtonNode.className = "h-12 rounded-xl bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 border border-emerald-500/30 font-mono font-bold text-xs transition-all transform active:scale-95";
+                    dayButtonNode.setAttribute('onclick', `transmitBookingRequestToPipeline('${dateKeyStr}')`);
+                }
+
+                containerGrid.appendChild(dayButtonNode);
+            }
+        }
+
+        function transmitBookingRequestToPipeline(dateStringParameter) {
+            const transactionToken = {
+                id: "TX-PACK-" + Math.floor(Math.random() * 90000 + 10000),
+                name: sessionName,
+                phone: sessionPhone,
+                place: sessionPlace,
+                floor: sessionFloorTarget,
+                date: dateStringParameter
+            };
+
+            dataCore.pendingPipeline.push(transactionToken);
+            syncCustomerCalendarInterface();
+            alert(`AUTOMATIC TRANSMIT NODE:\nDate choice [ ${dateStringParameter} ] along with your profile info (${sessionName}) has entered the live admin validation queue.`);
+        }
+
+
+        // ==========================================
+        //  ADMIN CONTROL CONSOLE STRATEGY OPERATIONS
+        // ==========================================
+        function unlockAdminTerminal() {
+            const idInput = document.getElementById('input-admin-id').value.trim();
+            const passInput = document.getElementById('input-admin-pass').value.trim();
+
+            // Dynamic rule checks changed to pk2006 and pk@2020 via user guidelines
+            if(idInput === "pk2006" && passInput === "pk@2020") {
+                document.getElementById('admin-gatekeeper').classList.add('hidden');
+                document.getElementById('admin-workspace').classList.remove('hidden');
+                syncAdminDashboardInterface();
+            } else {
+                alert("Security Authorization Failure: Input credential parameters mismatch.");
+            }
+        }
+
+        function lockAdminTerminal() {
+            document.getElementById('input-admin-id').value = "";
+            document.getElementById('input-admin-pass').value = "";
+            document.getElementById('admin-workspace').classList.add('hidden');
+            document.getElementById('admin-gatekeeper').classList.remove('hidden');
+        }
+
+        function syncAdminDashboardInterface() {
+            const tableBody = document.getElementById('table-injector-pending-rows');
+            const placeholderEl = document.getElementById('placeholder-admin-empty');
+            
+            tableBody.innerHTML = ""; 
+
+            // A. Render Live Incoming Pipeline Stream rows
+            if(dataCore.pendingPipeline.length === 0) {
+                placeholderEl.classList.remove('hidden');
+            } else {
+                placeholderEl.classList.add('hidden');
+                
+                dataCore.pendingPipeline.forEach(requestItem => {
+                    const htmlRow = document.createElement('tr');
+                    htmlRow.className = "hover:bg-white/5 transition-colors border-b border-white/5";
+                    
+                    const dynamicFloorBadge = requestItem.floor === 'ground'
+                        ? `<span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-bold px-2 py-0.5 rounded">Ground Floor</span>`
+                        : `<span class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-[10px] font-bold px-2 py-0.5 rounded">First Floor</span>`;
+
+                    htmlRow.innerHTML = `
+                        <td class="p-4 text-white font-bold">${requestItem.name}</td>
+                        <td class="p-4 text-slate-300 font-mono">${requestItem.phone}</td>
+                        <td class="p-4 text-slate-400 font-medium">${requestItem.place}</td>
+                        <td class="p-4">${dynamicFloorBadge}</td>
+                        <td class="p-4 text-amber-400 font-bold">${requestItem.date}</td>
+                        <td class="p-4 text-center flex items-center justify-center gap-2">
+                            <button onclick="handleAdminPipelineDecision('${requestItem.id}', 'ACCEPT')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-lg transition-colors text-[11px] uppercase tracking-wider">Accept</button>
+                            <button onclick="handleAdminPipelineDecision('${requestItem.id}', 'REJECT')" class="bg-red-900/40 border border-red-500/30 hover:bg-red-600 text-red-200 font-bold px-3 py-1.5 rounded-lg transition-colors text-[11px] uppercase tracking-wider">Reject</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(htmlRow);
+                });
+            }
+
+            // B. Render Confirmed Ledger Archive Logs lists
+            renderLedgerList('ground');
+            renderLedgerList('first');
+        }
+
+        function handleAdminPipelineDecision(itemId, logicDecision) {
+            const matchIndex = dataCore.pendingPipeline.findIndex(item => item.id === itemId);
+            if (matchIndex === -1) return;
+
+            const itemPayload = dataCore.pendingPipeline[matchIndex];
+
+            if (logicDecision === 'ACCEPT') {
+                // Ensure duplicate structural locks don't clip overlapping states
+                if (!dataCore.booked[itemPayload.floor].some(b => b.date === itemPayload.date)) {
+                    dataCore.booked[itemPayload.floor].push({
+                        date: itemPayload.date,
+                        name: itemPayload.name,
+                        phone: itemPayload.phone,
+                        place: itemPayload.place
+                    });
+                    // Sort metrics chronologically based on date parameter keys
+                    dataCore.booked[itemPayload.floor].sort((x, y) => x.date.localeCompare(y.date));
+                } else {
+                    alert("Grid Collision Event: This specific deck timestamp data was confirmed via parallel execution channels.");
+                }
+            }
+            
+            // Pluck item entry out of tracking array pipeline streams
+            dataCore.pendingPipeline.splice(matchIndex, 1);
+            
+            // Re-sync components down-stream updates
+            syncAdminDashboardInterface();
+        }
+
+        function renderLedgerList(floorKey) {
+            const targetUl = document.getElementById(`ledger-list-${floorKey}`);
+            targetUl.innerHTML = "";
+
+            if (dataCore.booked[floorKey].length === 0) {
+                targetUl.innerHTML = `<li class="text-slate-600 italic py-1 text-center">No structural logs filed.</li>`;
+                return;
+            }
+
+            dataCore.booked[floorKey].forEach((ledgerEntry, arrayIndex) => {
+                const liNode = document.createElement('li');
+                liNode.className = "flex flex-col sm:flex-row sm:items-center sm:justify-between bg-slate-900/60 p-3 rounded-lg border border-white/5 gap-2 group hover:border-white/10 transition-colors";
+                liNode.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-amber-400 font-bold tracking-wide">${ledgerEntry.date}</span>
+                            <span class="text-white font-medium text-xs bg-white/5 px-2 py-0.5 rounded">${ledgerEntry.name}</span>
+                            <span class="text-slate-500 text-[10px] uppercase font-mono border border-white/5 px-1.5 py-0.2 rounded">${ledgerEntry.place}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 font-mono">User Link: ${ledgerEntry.phone}</div>
+                    </div>
+                    <button onclick="purgeLedgerRecord('${floorKey}', ${arrayIndex})" class="self-end sm:self-auto text-[10px] text-red-400/50 hover:text-red-400 font-mono tracking-wide uppercase font-bold border border-red-500/10 hover:border-red-500/30 bg-red-500/5 px-2 py-1 rounded transition-all">
+                        Remove
+                    </button>
+                `;
+                targetUl.appendChild(liNode);
+            });
+        }
+
+        function purgeLedgerRecord(floorKey, recordIndex) {
+            if (confirm(`Absolute Operational Override Action:\nAre you sure you want to release and wipe date choice logs matching timestamp [ ${dataCore.booked[floorKey][recordIndex].date} ]?`)) {
+                dataCore.booked[floorKey].splice(recordIndex, 1);
+                syncAdminDashboardInterface();
+            }
+        }
+
+        // Initialize dynamic components at bootstrap runtime
+        window.onload = function() {
+            syncCustomerCalendarInterface();
+        };
+    </script>
+</body>
+</html>

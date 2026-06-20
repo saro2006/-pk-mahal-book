@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>QR Code Generator - Periyakarungu Mahal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .header h1 {
+            font-size: 1.4rem;
+            color: #8B0000;
+        }
+        .header p {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 5px;
+        }
+        .header .icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #fafafa;
+            font-family: inherit;
+        }
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #8B0000;
+            background: white;
+        }
+        .input-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .preset-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .preset-btn {
+            padding: 8px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            background: white;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #555;
+        }
+        .preset-btn:hover, .preset-btn.active {
+            border-color: #8B0000;
+            background: #FFF0F0;
+            color: #8B0000;
+        }
+
+        .qr-output {
+            text-align: center;
+            padding: 25px;
+            background: #fafafa;
+            border-radius: 16px;
+            border: 2px dashed #ddd;
+            margin: 20px 0;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .qr-output svg, .qr-output canvas, .qr-output img {
+            max-width: 100%;
+            height: auto;
+        }
+        .qr-output .placeholder {
+            color: #bbb;
+            font-size: 1rem;
+        }
+        .qr-output .placeholder .big-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn-primary { background: linear-gradient(135deg, #8B0000, #C41E3A); color: white; }
+        .btn-secondary { background: #f0f2f5; color: #333; }
+        .btn-success { background: #28a745; color: white; }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .action-row .btn {
+            flex: 1;
+            margin-top: 0;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+
+        .options-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .options-row label {
+            font-size: 0.85rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .options-row input[type="number"], .options-row input[type="color"] {
+            width: 70px;
+            padding: 6px 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+        .options-row input[type="color"] {
+            width: 45px;
+            height: 40px;
+            padding: 2px;
+            cursor: pointer;
+        }
+        .options-row select {
+            padding: 6px 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            background: white;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            background: #f0f2f5;
+            border-radius: 12px;
+            padding: 4px;
+        }
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #888;
+        }
+        .tab.active {
+            background: white;
+            color: #8B0000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            z-index: 1000;
+            display: none;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            max-width: 90%;
+            text-align: center;
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateX(-50%) translateY(30px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+        .toast.show { display: block; }
+
+        .color-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .color-options > div {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .size-options button {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+            color: #555;
+        }
+        .size-options button.active {
+            border-color: #8B0000;
+            background: #FFF0F0;
+            color: #8B0000;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: #aaa;
+        }
+
+        /* Scan section */
+        .scan-section {
+            display: none;
+            text-align: center;
+        }
+        .scan-section.active { display: block; }
+        #scanner video {
+            border-radius: 16px;
+            width: 100%;
+            max-width: 360px;
+            border: 3px solid #8B0000;
+        }
+        #scannerResult {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f0fff0;
+            border-radius: 12px;
+            border: 1px solid #28a745;
+            display: none;
+            word-break: break-all;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 20px 15px; }
+            .options-row { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="icon">📱</div>
+        <h1>QR Code Generator</h1>
+        <p>Periyakarungu Mahal - Booking System QR</p>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('generate')">✨ Generate</div>
+        <div class="tab" onclick="switchTab('scan')">📷 Scan</div>
+    </div>
+
+    <!-- ====== GENERATE TAB ====== -->
+    <div id="tab-generate">
+        <div class="preset-btns">
+            <button class="preset-btn active" data-value="https://periyakarungumahal.com/book" onclick="setPreset(this)">🏛️ Mahal Booking</button>
+            <button class="preset-btn" data-value="tel:+918667224774" onclick="setPreset(this)">📞 Call Admin</button>
+            <button class="preset-btn" data-value="sms:+918667224774?body=I%20want%20to%20book%20the%20hall" onclick="setPreset(this)">💬 SMS Admin</button>
+            <button class="preset-btn" data-value="BEGIN:VCARD↵VERSION:3.0↵FN:Periyakarungu Mahal↵TEL:+918667224774↵EMAIL:periyakarungu@gmail.com↵END:VCARD" onclick="setPreset(this)">📇 Save Contact</button>
+            <button class="preset-btn" data-value="WIFI:S:PeriyakarunguMahal_Guest;T:WPA;P:mahal@2026;;" onclick="setPreset(this)">📶 Wi-Fi</button>
+        </div>
+
+        <div class="input-group">
+            <label>Enter Text / URL</label>
+            <textarea id="qrInput" placeholder="https:// or any text..." oninput="onInputChange()">https://periyakarungumahal.com/book</textarea>
+        </div>
+
+        <div class="options-row">
+            <div class="color-options">
+                <div>
+                    <label>Color</label>
+                    <input type="color" id="fgColor" value="#8B0000" onchange="generateQR()">
+                </div>
+                <div>
+                    <label>Bg</label>
+                    <input type="color" id="bgColor" value="#FFFFFF" onchange="generateQR()">
+                </div>
+            </div>
+            <div>
+                <label>Size</label>
+                <select id="qrSize" onchange="generateQR()">
+                    <option value="200">Small</option>
+                    <option value="280" selected>Medium</option>
+                    <option value="360">Large</option>
+                    <option value="480">X-Large</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="qr-output" id="qrOutput">
+            <div class="placeholder" id="qrPlaceholder">
+                <div class="big-icon">📱</div>
+                <p>Enter text above to generate QR code</p>
+            </div>
+            <div id="qrCodeContainer" style="display:none;"></div>
+        </div>
+
+        <div class="action-row">
+            <button class="btn btn-primary" onclick="generateQR()">✨ Generate QR</button>
+            <button class="btn btn-secondary" onclick="downloadQR()">⬇️ Download</button>
+            <button class="btn btn-secondary" onclick="copyQR()">📋 Copy</button>
+        </div>
+
+        <button class="btn btn-success" onclick="printQR()" style="margin-top:8px;">🖨️ Print QR</button>
+    </div>
+
+    <!-- ====== SCAN TAB ====== -->
+    <div id="tab-scan" class="scan-section">
+        <div style="margin-bottom:20px;">
+            <h3 style="font-size:1rem;color:#333;margin-bottom:8px;">📷 Scan QR Code</h3>
+            <p style="font-size:0.85rem;color:#888;">Point your camera at a QR code to scan</p>
+        </div>
+        <div id="scanner">
+            <video id="scannerVideo" autoplay playsinline></video>
+            <canvas id="scannerCanvas" style="display:none;"></canvas>
+        </div>
+        <div id="scannerResult">
+            <div style="font-weight:bold;color:#333;margin-bottom:5px;">✅ Scanned!</div>
+            <div id="scannedData" style="font-size:1rem;color:#333;"></div>
+        </div>
+        <div style="margin-top:15px;">
+            <button class="btn btn-primary" id="scanBtn" onclick="startScanner()">📷 Start Scanning</button>
+            <button class="btn btn-secondary" id="stopScanBtn" style="display:none;" onclick="stopScanner()">⏹️ Stop</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        Periyakarungu Mahal Booking System &copy; 2026
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- QRCode.js library -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+<script>
+// ================================================================
+// QR CODE GENERATOR & SCANNER - Periyakarungu Mahal
+// ================================================================
+
+let qrCodeInstance = null;
+let scannerStream = null;
+let scanInterval = null;
+let isScanning = false;
+
+// ---------- TAB SWITCHING ----------
+function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelector(`.tab[onclick="switchTab('${tab}')"]`).classList.add('active');
+
+    document.getElementById('tab-generate').style.display = tab === 'generate' ? 'block' : 'none';
+    document.getElementById('tab-scan').style.display = tab === 'scan' ? 'block' : 'none';
+
+    if (tab === 'scan') {
+        // Load jsQR if not loaded
+        if (typeof jsQR === 'undefined') {
+            loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', () => {});
+        }
+    } else {
+        stopScanner();
+    }
+}
+
+function loadScript(url, callback) {
+    const script = document.createElement('script');
+    script.src = url;
+    script.onload = callback;
+    document.head.appendChild(script);
+}
+
+// ---------- PRESETS ----------
+function setPreset(btn) {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('qrInput').value = btn.dataset.value;
+    generateQR();
+}
+
+function onInputChange() {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+}
+
+// ---------- QR GENERATION ----------
+function generateQR() {
+    const input = document.getElementById('qrInput').value.trim();
+    if (!input) {
+        document.getElementById('qrPlaceholder').style.display = 'block';
+        document.getElementById('qrCodeContainer').style.display = 'none';
+        return;
+    }
+
+    const container = document.getElementById('qrCodeContainer');
+    container.style.display = 'block';
+    document.getElementById('qrPlaceholder').style.display = 'none';
+
+    // Clear previous
+    container.innerHTML = '';
+
+    const size = parseInt(document.getElementById('qrSize').value);
+    const fg = document.getElementById('fgColor').value;
+    const bg = document.getElementById('bgColor').value;
+
+    try {
+        qrCodeInstance = new QRCode(container, {
+            text: input,
+            width: size,
+            height: size,
+            colorDark: fg,
+            colorLight: bg,
+            correctLevel: QRCode.CorrectLevel.H  // High error correction
+        });
+
+        showToast('✅ QR Code generated successfully!');
+    } catch(e) {
+        showToast('❌ Error generating QR: ' + e.message);
+    }
+}
+
+// ---------- DOWNLOAD QR ----------
+function downloadQR() {
+    const canvas = document.querySelector('#qrCodeContainer canvas');
+    if (!canvas) {
+        showToast('❌ Generate a QR code first');
+        return;
+    }
+
+    const link = document.createElement('a');
+    link.download = `periyakarungu-mahal-qr-${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('⬇️ QR Code downloaded!');
+}
+
+// ---------- COPY QR ----------
+function copyQR() {
+    const canvas = document.querySelector('#qrCodeContainer canvas');
+    if (!canvas) {
+        showToast('❌ Generate a QR code first');
+        return;
+    }
+
+    canvas.toBlob(blob => {
+        navigator.clipboard.write([
+            new ClipboardItem({ 'image/png': blob })
+        ]).then(() => {
+            showToast('📋 QR Code copied to clipboard!');
+        }).catch(() => {
+            showToast('❌ Could not copy. Try downloading instead.');
+        });
+    });
+}
+
+// ---------- PRINT QR ----------
+function printQR() {
+    const canvas = document.querySelector('#qrCodeContainer canvas');
+    if (!canvas) {
+        showToast('❌ Generate a QR code first');
+        return;
+    }
+
+    const win = window.open('', '_blank');
+    win.document.write(`
+        <html><head><title>Print QR Code - Periyakarungu Mahal</title>
+        <style>
+            body { display:flex;justify-content:center;align-items:center;height:100vh;margin:0;flex-direction:column; }
+            img { max-width:90vw;max-height:80vh; }
+            .label { margin-top:20px;font-family:sans-serif;font-size:14px;color:#555;text-align:center; }
+        </style>
+        </head><body>
+        <img src="${canvas.toDataURL('image/png')}" />
+        <div class="label">🏛️ Periyakarungu Mahal - Scan to Book</div>
+        <script>window.print();<\/script>
+        </body></html>
+    `);
+    win.document.close();
+}
+
+// ---------- QR SCANNER ----------
+async function startScanner() {
+    if (isScanning) return;
+
+    try {
+        scannerStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'environment', width: 360, height: 360 }
+        });
+
+        const video = document.getElementById('scannerVideo');
+        video.srcObject = scannerStream;
+        video.play();
+
+        document.getElementById('scanBtn').style.display = 'none';
+        document.getElementById('stopScanBtn').style.display = 'block';
+        document.getElementById('scannerResult').style.display = 'none';
+        isScanning = true;
+
+        // Start scanning loop
+        scanLoop();
+        showToast('📷 Camera started. Point at QR code.');
+    } catch(e) {
+        showToast('❌ Camera access denied. Please allow camera permissions.');
+        console.error(e);
+    }
+}
+
+function scanLoop() {
+    const video = document.getElementById('scannerVideo');
+    const canvas = document.getElementById('scannerCanvas');
+    const ctx = canvas.getContext('2d');
+
+    if (!isScanning) return;
+
+    if (video.readyState === video.HAVE_ENOUGH_DATA) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+        try {
+            const code = jsQR(imageData.data, canvas.width, canvas.height, {
+                inversionAttempts: 'dontInvert'
+            });
+
+            if (code && code.data) {
+                // Found a QR code!
+                const data = code.data;
+                document.getElementById('scannedData').textContent = data;
+                document.getElementById('scannerResult').style.display = 'block';
+
+                // Auto-fill in generate tab
+                document.getElementById('qrInput').value = data;
+                document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+
+                showToast('✅ QR Code scanned! Data loaded.');
+                stopScanner();
+
+                // If it's a URL, offer to open
+                if (data.startsWith('http://') || data.startsWith('https://')) {
+                    setTimeout(() => {
+                        if (confirm(`🔗 Open link?\n${data}`)) {
+                            window.open(data, '_blank');
+                        }
+                    }, 500);
+                }
+                return;
+            }
+        } catch(e) {
+            // jsQR might not be loaded yet
+        }
+    }
+
+    scanInterval = requestAnimationFrame(scanLoop);
+}
+
+function stopScanner() {
+    isScanning = false;
+    if (scanInterval) cancelAnimationFrame(scanInterval);
+    if (scannerStream) {
+        scannerStream.getTracks().forEach(t => t.stop());
+        scannerStream = null;
+    }
+    document.getElementById('scanBtn').style.display = 'block';
+    document.getElementById('stopScanBtn').style.display = 'none';
+}
+
+// ---------- TOAST ----------
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// ---------- INIT ----------
+document.addEventListener('DOMContentLoaded', () => {
+    // Generate initial QR
+    setTimeout(generateQR, 300);
+});
+</script>
+
+</body>
+</html>

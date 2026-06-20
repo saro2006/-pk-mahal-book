@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Periya Karunku Mahal - Divine Booking Portal</title>
+    <style>
+        :root { 
+            --primary: #722f37;       /* பாரம்பரிய மெரூன் நிறம் */
+            --accent: #d4af37;        /* தெய்வீக தங்க நிறம் (Divine Gold) */
+            --gold-gradient: linear-gradient(135deg, #fce881, #c49726);
+            --dark: #111111;
+            --light: #fefcf7;         /* மென்மையான பக்திமயமான பின்னணி */
+            --card-bg: #ffffff;
+            --3d-shadow: 0 15px 35px rgba(114, 47, 55, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+
+        body { 
+            background-color: var(--light); 
+            background-image: radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+            color: var(--dark); 
+            padding: 30px 15px; 
+        }
+
+        /* 3D Divine Header Layout */
+        header { 
+            text-align: center; 
+            padding: 60px 20px; 
+            background: linear-gradient(135deg, #3a0d11 0%, #722f37 50%, #4a151b 100%); 
+            color: white; 
+            border-radius: 16px; 
+            margin-bottom: 40px;
+            box-shadow: var(--3d-shadow);
+            border: 3px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "🔱 ✨ 🪔 ✨ 🔱";
+            display: block;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            letter-spacing: 8px;
+        }
+
+        header h1 { 
+            font-size: 3.2rem; 
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+            text-shadow: 2px 4px 8px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: #fff;
+            opacity: 0.95;
+            font-style: italic;
+        }
+
+        .contact-bar {
+            margin-top: 15px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: 1.2fr 1fr; 
+            gap: 40px; 
+        }
+
+        @media (max-width: 900px) { 
+            .container { grid-template-columns: 1fr; } 
+        }
+
+        /* 3D Effect Cards */
+        .card { 
+            background: var(--card-bg); 
+            padding: 35px; 
+            border-radius: 16px; 
+            box-shadow: var(--3d-shadow);
+            border: 1px solid #f0e6d2;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 { 
+            margin-bottom: 25px; 
+            color: var(--primary); 
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--accent); 
+            padding-bottom: 12px; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group { 
+            margin-bottom: 22px; 
+        }
+
+        label { 
+            display: block; 
+            margin-bottom: 10px; 
+            font-weight: 600; 
+            font-size: 0.95rem;
+        }
+
+        input, select { 
+            width: 100%; 
+            padding: 14px; 
+            border: 2px solid #e2d7be; 
+            border-radius: 8px; 
+            font-size: 1rem; 
+            background-color: #fcfbfa;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus { 
+            outline: none; 
+            border-color: var(--primary); 
+            box-shadow: 0 0 10px rgba(114, 47, 55, 0.15);
+        }
+
+        /* OTP Row Design */
+        .otp-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-otp {
+            width: auto;
+            white-space: nowrap;
+            padding: 0 20px;
+            background: #4a151b;
+            font-size: 0.9rem;
+        }
+
+        .radio-group { 
+            display: flex; 
+            gap: 20px; 
+        }
+
+        .floor-option { 
+            flex: 1; 
+        }
+
+        .floor-box {
+            text-align: center; 
+            padding: 20px; 
+            border: 2px solid #dcd1b4; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: 600;
+            background: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+
+        input[type="radio"] { 
+            display: none; 
+        }
+
+        input[type="radio"]:checked + .floor-box { 
+            border-color: var(--accent); 
+            background: #fff9e6; 
+            color: #8a6d1c; 
+            transform: scale(1.03);
+            box-shadow: 0 6px 12px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Golden 3D Button */
+        button { 
+            width: 100%; 
+            background: linear-gradient(135deg, #a62c39 0%, #722f37 100%); 
+            color: white; 
+            border: none; 
+            padding: 16px; 
+            font-size: 1.1rem; 
+            font-weight: bold; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            box-shadow: 0 5px 15px rgba(114, 47, 55, 0.3);
+            transition: all 0.2s ease;
+            border-bottom: 3px solid #4a151b;
+        }
+
+        button:hover { 
+            background: linear-gradient(135deg, #722f37 0%, #4a151b 100%);
+            transform: translateY(1px);
+        }
+
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .booking-item { 
+            padding: 20px; 
+            background: #fff; 
+            border-left: 6px solid var(--accent); 
+            border-radius: 8px;
+            border: 1px solid #f0e6d2;
+            border-left-width: 6px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .booking-header {
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            margin-bottom: 8px; 
+        }
+
+        .booking-date {
+            font-weight: 700; 
+            font-size: 1.1rem;
+            color: var(--primary); 
+        }
+
+        .status-badge { 
+            display: inline-block; 
+            padding: 5px 12px; 
+            border-radius: 50px; 
+            font-size: 0.75rem; 
+            font-weight: 700; 
+        }
+
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-approved { background: #d4edda; color: #155724; }
+
+        .booking-details {
+            font-size: 0.95rem; 
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .empty-state {
+            color: #888;
+            text-align: center;
+            padding: 40px 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Periya Karunku Mahal</h1>
+        <p>Ground Floor & First Floor Premium Divine Marriage Hall</p>
+        <div class="contact-bar">📞 மங்களகரமான தொடர்புகளுக்கு: +91 7373817389</div>
+    </header>
+
+    <div class="container">
+        <!-- Booking Request Form Card -->
+        <div class="card">
+            <h2>🪔 முன்பதிவு படிவம் (Booking Form)</h2>
+            <form id="customerForm">
+                <div class="form-group">
+                    <label for="custName">உங்கள் பெயர் (Full Name)</label>
+                    <input type="text" id="custName" placeholder="உங்கள் பெயரை உள்ளிடவும்" required>
+                </div>
+
+                <!-- Phone Number & OTP System -->
+                <div class="form-group">
+                    <label for="custPhone">மொபைல் எண் (Mobile Number)</label>
+                    <div class="otp-group">
+                        <input type="tel" id="custPhone" placeholder="10 இலக்க எண்" pattern="[0-9]{10}" required>
+                        <button type="button" class="btn-otp" id="sendOtpBtn" onclick="sendOTP()">Send OTP</button>
+                    </div>
+                </div>
+
+                <div class="form-group" id="otpVerificationSection" style="display:none;">
+                    <label for="otpInput" style="color: #b38f00;">Enter 4-Digit OTP</label>
+                    <div class="otp-group">
+                        <input type="text" id="otpInput" placeholder="xxxx" maxlength="4">
+                        <button type="button" class="btn-otp" style="background:#2ecc71;" onclick="verifyOTP()">Verify OTP</button>
+                    </div>
+                    <span id="otpSuccessMsg" style="display:none; color:green; font-size:0.85rem; font-weight:bold; margin-top:5px;">✓ மொபைல் எண் சரிபார்க்கப்பட்டது!</span>
+                </div>
+
+                <div class="form-group">
+                    <label>மண்டபத் தளம் (Select Floor Layout)</label>
+                    <div class="radio-group">
+                        <label class="floor-option">
+                            <input type="radio" name="floor" value="Ground Floor" checked>
+                            <div class="floor-box">🏛️ Ground Floor</div>
+                        </label>
+                        <label class="floor-option">
+                            <input type="radio" name="floor" value="First Floor">
+                            <div class="floor-box">🌟 First Floor</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDate">தேவைப்படும் தேதி (Event Date)</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventType">நிகழ்ச்சியின் வகை (Event Type)</label>
+                    <select id="eventType">
+                        <option value="Marriage Ceremony">Marriage Ceremony (திருமணம்)</option>
+                        <option value="Grand Reception">Grand Reception (வரவேற்பு)</option>
+                        <option value="Engagement Function">Engagement Function (நிச்சயதார்த்தம்)</option>
+                        <option value="Family Function / Party">Family Function / Party (மற்ற விசேஷங்கள்)</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submitBookingBtn" disabled style="background: #ccc; cursor: not-allowed; border-bottom: none;">புக்கிங் செய்ய மொபைல் எண்ணை சரிபார்க்கவும்</button>
+            </form>
+        </div>
+
+        <!-- Dynamic Public Schedule Card -->
+        <div class="card">
+            <h2>✨ மங்களகரமான நாட்கள் (Availability Schedule)</h2>
+            <div id="publicSchedule" class="schedule-list">
+                <!-- Data loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('eventDate').min = new Date().toISOString().split('T')[0];
+
+        let generatedOTP = null;
+        let isPhoneVerified = false;
+
+        function sendOTP() {
+            const phone = document.getElementById('custPhone').value;
+            if(phone.length !== 10 || isNaN(phone)) {
+                alert("⚠️ தயவுசெய்து சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்!");
+                return;
+            }
+            
+            generatedOTP = Math.floor(1000 + Math.random() * 9000);
+            alert(`✨ Periya Karunku Mahal OTP Code: ${generatedOTP}\n\n(உண்மையான சர்வர் இல்லாததால் இந்த பாப்-அப் குறியீட்டைப் பயன்படுத்தவும்)`);
+            
+            document.getElementById('otpVerificationSection').style.display = 'block';
+            document.getElementById('sendOtpBtn').innerText = 'Resend';
+        }
+
+        function verifyOTP() {
+            const userOTP = document.getElementById('otpInput').value;
+            if(userOTP == generatedOTP) {
+                isPhoneVerified = true;
+                document.getElementById('otpSuccessMsg').style.display = 'block';
+                document.getElementById('custPhone').disabled = true;
+                document.getElementById('otpInput').disabled = true;
+                
+                const submitBtn = document.getElementById('submitBookingBtn');
+                submitBtn.disabled = false;
+                submitBtn.style.background = 'linear-gradient(135deg, #a62c39 0%, #722f37 100%)';
+                submitBtn.style.cursor = 'pointer';
+                submitBtn.style.borderBottom = '3px solid #4a151b';
+                submitBtn.innerText = 'புக்கிங் கோரிக்கை அனுப்புக (Submit Request)';
+                alert('🎉 வெற்றிகரமாக சரிபார்க்கப்பட்டது! இப்போது நீங்கள் புக் செய்யலாம்.');
+            } else {
+                alert('❌ தவறான OTP எண்! மீண்டும் முயற்சிக்கவும்.');
+            }
+        }
+
+        function getBookings() {
+            return JSON.parse(localStorage.getItem('mahal_bookings')) || [];
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('publicSchedule');
+            const bookings = getBookings();
+            const activeBookings = bookings.filter(b => b.status !== 'Rejected');
+
+            if (activeBookings.length === 0) {
+                container.innerHTML = '<p class="empty-state">தற்போது புக்கிங்குகள் எதுவும் இல்லை. அனைத்து தேதிகளும் காலியாக உள்ளன!</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            activeBookings.sort((a,b) => new Date(a.date) - new Date(b.date)).forEach(b => {
+                const item = document.createElement('div');
+                item.className = 'booking-item';
+                const badgeClass = b.status === 'Approved' ? 'status-approved' : 'status-pending';
+                const cleanDate = new Date(b.date).toLocaleDateString('en-IN', {
+                    year: 'numeric', month: 'long', day: 'numeric', weekday: 'short'
+                });
+
+                item.innerHTML = `
+                    <div class="booking-header">
+                        <span class="booking-date">${cleanDate}</span>
+                        <span class="status-badge ${badgeClass}">${b.status === 'Approved' ? 'Confirmed' : 'Pending'}</span>
+                    </div>
+                    <div class="booking-details">
+                        <strong>தளம்:</strong> ${b.floor} <br>
+                        <strong>விசேஷம்:</strong> ${b.type}
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        document.getElementById('customerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if(!isPhoneVerified) {
+                alert('⚠️ புக்கிங் செய்ய மொபைல் எண்ணை OTP மூலம் சரிபார்ப்பது கட்டாயம்!');
+                return;
+            }
+
+            const bookings = getBookings();
+            const newReq = {
+                id: Date.now(),
+                name: document.getElementById('custName').value,
+                phone: document.getElementById('custPhone').value,
+                floor: document.querySelector('input[name="floor"]:checked').value,
+                date: document.getElementById('eventDate').value,
+                type: document.getElementById('eventType').value,
+                status: 'Pending'
+            };
+
+            const conflict = bookings.some(b => b.date === newReq.date && b.floor === newReq.floor && b.status === 'Approved');
+            if (conflict) {
+                alert(`⚠️ வருந்துகிறோம்! இந்த தேதியில் ${newReq.floor} ஏற்கனவே புக் செய்யப்பட்டுள்ளது.`);
+                return;
+            }
+
+            bookings.push(newReq);
+            localStorage.setItem('mahal_bookings', JSON.stringify(bookings));
+            
+            // --- அனைத்து சாதன அறிவிப்புக்கான குறியீடு (Trigger Notification Channel) ---
+            localStorage.setItem('mahal_notification_trigger', JSON.stringify({
+                id: newReq.id,
+                name: newReq.name,
+                floor: newReq.floor,
+                time: Date.now()
+            }));
+            
+            alert('🎉 உங்கள் புக்கிங் கோரிக்கை வெற்றிகரமாக அனுப்பப்பட்டது!');
+            location.reload();
+        });
+
+        renderSchedule();
+        window.addEventListener('storage', renderSchedule);
+    </script>
+</body>
+</html>

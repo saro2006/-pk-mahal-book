@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>பெரியகருங்கு மஹால் - Periyakarunku Mahal | Alangulam, Ramanathapuram</title>
+<meta name="description" content="Periyakarunku Mahal - Premium wedding hall in Alangulam, Ramanathapuram District. Book online, 3D virtual tour, SMS notifications.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&family=Baloo+2:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#D4AF37;--dark-gold:#B8860B;--maroon:#800020;--cream:#FFF8E7;--dark:#1a1a2e;--darker:#0f0f23}
+body{font-family:'Poppins',sans-serif;background:var(--darker);color:#fff;overflow-x:hidden}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--darker)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px}
+
+/* NAVBAR */
+.navbar-custom{background:rgba(15,15,35,0.95)!important;backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,0.15);padding:12px 0;position:fixed;width:100%;top:0;z-index:1000;transition:all .3s}
+.navbar-custom .navbar-brand{font-family:'Playfair Display',serif;color:var(--gold)!important;font-size:1.6rem;font-weight:700}
+.navbar-custom .nav-link{color:#bbb!important;font-weight:500;margin:0 8px;transition:all .3s;font-size:14px}
+.navbar-custom .nav-link:hover,.navbar-custom .nav-link.active{color:var(--gold)!important}
+
+/* HERO 3D */
+#hero-3d{position:relative;width:100%;height:100vh;overflow:hidden}
+#three-container{width:100%;height:100%;position:absolute;top:0;left:0;z-index:0}
+.hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;
+background:linear-gradient(135deg,rgba(15,15,35,0.88) 0%,rgba(15,15,35,0.3) 40%,rgba(15,15,35,0.7) 70%,rgba(15,15,35,0.92) 100%);
+z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.hero-content{z-index:2;max-width:900px}
+.hero-badge{background:linear-gradient(135deg,var(--gold),var(--dark-gold));color:var(--dark);padding:8px 25px;border-radius:50px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:inline-block;margin-bottom:15px;box-shadow:0 4px 15px rgba(212,175,55,0.3)}
+.hero-content h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:900;color:var(--gold);text-shadow:0 0 40px rgba(212,175,55,0.2);margin-bottom:5px;line-height:1.1}
+.hero-content h1 span{display:block;font-size:clamp(1.2rem,2.5vw,2rem);font-family:'Baloo 2',cursive;color:#fff;font-weight:400;margin-top:5px}
+.hero-location{color:#ccc;font-size:1.1rem;margin-bottom:30px}
+.hero-location i{color:var(--gold)}
+.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-call-now{background:linear-gradient(135deg,#28a745,#1e7e34);color:#fff;border:none;padding:14px 35px;border-radius:50px;font-size:1.1rem;font-weight:600;display:flex;align-items:center;gap:10px;transition:all .3s;box-shadow:0 5px 25px rgba(40,167,69,0.4);text-decoration:none;animation:pulse-call 2s infinite}
+.btn-call-now:hover{transform:scale(1.05);box-shadow:0 8px 35px rgba(40,167,69,0.6);color:#fff}
+@keyframes pulse-call{0%,100%{box-shadow:0 5px 25px rgba(40,167,69,0.4)}50%{box-shadow:0 5px 45px rgba(40,167,69,0.7)}}
+.btn-book-now{background:linear-gradient(135deg,var(--gold),var(--dark-gold));color:var(--dark);border:none;padding:14px 35px;border-radius:50px;font-size:1.1rem;font-weight:600;display:flex;align-items:center;gap:10px;transition:all .3s;box-shadow:0 5px 25px rgba(212,175,55,0.3);text-decoration:none}
+.btn-book-now:hover{transform:scale(1.05);box-shadow:0 8px 35px rgba(212,175,55,0.5);color:var(--dark)}
+.btn-whatsapp{background:#25D366;color:#fff;border:none;padding:14px 28px;border-radius:50px;font-size:1rem;font-weight:600;display:flex;align-items:center;gap:8px;transition:all .3s;box-shadow:0 5px 20px rgba(37,211,102,0.3);text-decoration:none}
+.btn-whatsapp:hover{transform:scale(1.05);color:#fff}
+
+/* FLOATING CONTACT */
+.floating-contact{position:fixed;bottom:25px;right:25px;z-index:999;display:flex;flex-direction:column;gap:10px}
+.floating-contact a{width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;text-decoration:none;box-shadow:0 5px 20px rgba(0,0,0,0.4);transition:all .3s;position:relative}
+.floating-contact a:hover{transform:scale(1.15)}
+.floating-contact a .tooltip-text{position:absolute;right:65px;background:rgba(0,0,0,0.8);color:#fff;padding:5px 12px;border-radius:6px;font-size:12px;white-space:nowrap;opacity:0;transition:all .3s;pointer-events:none}
+.floating-contact a:hover .tooltip-text{opacity:1}
+.floating-contact .fc-call{background:linear-gradient(135deg,#28a745,#1e7e34)}
+.floating-contact .fc-whatsapp{background:#25D366}
+.floating-contact .fc-book{background:linear-gradient(135deg,var(--gold),var(--dark-gold))}
+.floating-contact .fc-dashboard{background:linear-gradient(135deg,#6c5ce7,#a29bfe)}
+
+/* SECTIONS */
+.section{padding:80px 0}
+.section-title{font-family:'Playfair Display',serif;color:var(--gold);font-size:clamp(1.8rem,3vw,2.5rem);text-align:center;margin-bottom:15px}
+.section-subtitle{text-align:center;color:#888;margin-bottom:40px}
+
+/* FEATURES */
+.feature-card{background:linear-gradient(145deg,#1e1e3a,#2a2a4a);border-radius:20px;padding:30px 25px;text-align:center;border:1px solid rgba(212,175,55,0.08);transition:all .4s;height:100%}
+.feature-card:hover{transform:translateY(-10px);border-color:rgba(212,175,55,0.3);box-shadow:0 10px 40px rgba(212,175,55,0.1)}
+.feature-icon{width:70px;height:70px;background:linear-gradient(135deg,var(--gold),var(--dark-gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--dark);margin:0 auto 18px}
+.feature-card h5{color:var(--gold);margin-bottom:10px}
+.feature-card p{color:#aaa;font-size:14px;margin:0}
+
+/* VIDEO */
+.video-section{background:var(--darker)}
+.video-container{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 15px 60px rgba(0,0,0,0.6);border:2px solid rgba(212,175,55,0.15)}
+.video-container video{width:100%;display:block}
+.video-badge{position:absolute;top:15px;left:15px;background:rgba(212,175,55,0.9);color:var(--dark);padding:6px 18px;border-radius:50px;font-size:12px;font-weight:600;z-index:2}
+
+/* AVAILABILITY CALENDAR */
+.calendar-wrap{background:linear-gradient(145deg,#1e1e3a,#2a2a4a);border-radius:20px;padding:30px;border:1px solid rgba(212,175,55,0.1)}
+.date-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(75px,1fr));gap:6px;margin-top:20px}
+.date-item{padding:10px 5px;border-radius:10px;text-align:center;font-size:11px;transition:all .3s;border:1px solid transparent}
+.date-item .day{font-weight:700;font-size:15px}
+.date-item .month{font-size:9px;opacity:.7}
+.date-item.available{background:rgba(40,167,69,0.12);color:#28a745;border-color:rgba(40,167,69,0.2)}
+.date-item.available:hover{background:rgba(40,167,69,0.25);cursor:pointer;transform:scale(1.05)}
+.date-item.booked{background:rgba(220,53,69,0.12);color:#dc3545;border-color:rgba(220,53,69,0.2)}
+.date-item.today{background:rgba(212,175,55,0.2);color:var(--gold);border-color:rgba(212,175,55,0.4)}
+
+/* PRICING */
+.pricing-card{background:linear-gradient(145deg,#1e1e3a,#2a2a4a);border-radius:20px;padding:35px 25px;text-align:center;border:1px solid rgba(212,175,55,0.1);transition:all .4s;height:100%}
+.pricing-card.featured{border-color:var(--gold);box-shadow:0 0 30px rgba(212,175,55,0.15);position:relative}
+.pricing-card.featured::before{content:'★ BEST VALUE';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--dark);padding:4px 20px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:1px}
+.pricing-card h4{color:var(--gold);margin-bottom:10px}
+.pricing-card .price{font-size:2.5rem;font-weight:700;color:#fff}
+.pricing-card .price span{font-size:1rem;color:#888}
+.pricing-card ul{list-style:none;padding:0;margin:20px 0;text-align:left}
+.pricing-card ul li{padding:8px 0;color:#bbb;font-size:14px}
+.pricing-card ul li i{color:var(--gold);margin-right:10px;width:18px}
+
+/* TESTIMONIALS */
+.testimonial-card{background:linear-gradient(145deg,#1e1e3a,#2a2a4a);border-radius:20px;padding:30px;border:1px solid rgba(212,175,55,0.08);height:100%}
+.testimonial-card .stars{color:var(--gold);margin-bottom:10px}
+.testimonial-card p{color:#bbb;font-size:14px;font-style:italic}
+.testimonial-card .customer-name{color:var(--gold);font-weight:600;margin-top:10px}
+
+/* FOOTER */
+.footer{background:#0a0a18;padding:60px 0 30px;border-top:1px solid rgba(212,175,55,0.08)}
+.footer h5{color:var(--gold);font-family:'Playfair Display',serif;margin-bottom:20px;font-size:1.1rem}
+.footer a{color:#aaa;text-decoration:none;transition:all .3s}
+.footer a:hover{color:var(--gold)}
+.footer .social-links a{display:inline-flex;width:40px;height:40px;border-radius:50%;background:rgba(212,175,55,0.1);align-items:center;justify-content:center;margin-right:8px;font-size:18px;transition:all .3s}
+.footer .social-links a:hover{background:var(--gold);color:var(--dark)}
+
+/* NOTIFICATION TOAST */
+.notification-toast{position:fixed;top:80px;right:20px;z-index:9999;background:linear-gradient(145deg,#1e1e3a,#2a2a4a);border:1px solid rgba(212,175,55,0.2);border-radius:15px;padding:15px 20px;max-width:350px;box-shadow:0 10px 40px rgba(0,0,0,0.5);transform:translateX(120%);transition:all .5s;display:flex;align-items:center;gap:12px}
+.notification-toast.show{transform:translateX(0)}
+.notification-toast i{font-size:24px}
+.notification-toast .nt-content h6{margin:0;font-size:14px;color:var(--gold)}
+.notification-toast .nt-content p{margin:0;font-size:12px;color:#aaa}
+
+/* MODAL */
+.modal-content{background:#1e1e3a;color:#fff;border:1px solid rgba(212,175,55,0.2)}
+.modal-header{border-bottom:1px solid rgba(212,175,55,0.15)}
+.modal-header .btn-close{filter:invert(1)}
+.modal-footer{border-top:1px solid rgba(212,175,55,0.15)}
+.form-control,.form-select{background:#2a2a4a!important;border:1px solid rgba(212,175,55,0.15)!important;color:#fff!important}
+.form-control:focus,.form-select:focus{border-color:var(--gold)!important;box-shadow:0 0 0 2px rgba(212,175,55,0.15)!important}
+.form-control::placeholder{color:#666}
+.form-label{color:#ccc;font-size:14px;font-weight:500}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-content h1{font-size:2.5rem}
+  .btn-call-now,.btn-book-now,.btn-whatsapp{padding:10px 20px;font-size:.9rem}
+  .section{padding:50px 0}
+  .date-grid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="fas fa-landmark"></i> Periyakarunku</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="border-color:rgba(212,175,55,0.3);">
+      <span style="color:var(--gold);font-size:24px;"><i class="fas fa-bars"></i></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#hero-3d"><i class="fas fa-home"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features"><i class="fas fa-star"></i> Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery"><i class="fas fa-video"></i> Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing"><i class="fas fa-tag"></i> Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#availability"><i class="fas fa-calendar"></i> Dates</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="openCustomerModal()"><i class="fas fa-user"></i> Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="openBookingModal()"><i class="fas fa-calendar-plus" style="color:var(--gold);"></i> <span style="color:var(--gold);">Book Now</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO 3D -->
+<section id="hero-3d">
+  <div id="three-container"></div>
+  <div class="hero-overlay">
+    <div class="hero-content" data-aos="fade-up">
+      <div class="hero-badge"><i class="fas fa-star"></i> Premium Wedding Hall</div>
+      <h1>பெரியகருங்கு மஹால்<span>Periyakarunku Mahal</span></h1>
+      <p class="hero-location"><i class="fas fa-map-marker-alt"></i> Alangulam, Ramanathapuram District, Tamil Nadu</p>
+      <div class="hero-buttons">
+        <a href="tel:+917337381739" class="btn-call-now"><i class="fas fa-phone-alt fa-shake"></i> Call 7337381739</a>
+        <a href="#" onclick="openBookingModal()" class="btn-book-now"><i class="fas fa-calendar-check"></i> Book Now</a>
+        <a href="https://wa.me/917337381739" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOATING CONTACT -->
+<div class="floating-contact">
+  <a href="tel:+917337381739" class="fc-call"><i class="fas fa-phone"></i><span class="tooltip-text">Call 7337381739</span></a>
+  <a href="https://wa.me/917337381739" target="_blank" class="fc-whatsapp"><i class="fab fa-whatsapp"></i><span class="tooltip-text">WhatsApp</span></a>
+  <a href="#" onclick="openBookingModal()" class="fc-book"><i class="fas fa-calendar-alt"></i><span class="tooltip-text">Book Now</span></a>
+  <a href="#" onclick="openCustomerModal()" class="fc-dashboard"><i class="fas fa-user"></i><span class="tooltip-text">Dashboard</span></a>
+</div>
+
+<!-- NOTIFICATION TOAST -->
+<div class="notification-toast" id="notificationToast">
+  <i class="fas fa-check-circle" style="color:#28a745;font-size:28px;"></i>
+  <div class="nt-content">
+    <h6 id="toastTitle">Booking Submitted!</h6>
+    <p id="toastMsg">We've sent a confirmation SMS to your phone.</p>
+  </div>
+</div>
+
+<!-- FEATURES SECTION -->
+<section class="section" id="features" style="background:var(--dark);">
+  <div class="container">
+    <h2 class="section-title">Why Periyakarunku Mahal?</h2>
+    <p class="section-subtitle">The perfect venue for your special celebrations</p>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="fas fa-building"></i></div><h5>Grand AC Hall</h5><p>Spacious 800+ capacity hall with elegant pillars, crystal chandeliers, and traditional décor</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="fas fa-parking"></i></div><h5>Ample Parking</h5><p>Secure parking for 100+ vehicles with CCTV surveillance and dedicated security staff</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="fas fa-utensils"></i></div><h5>Premium Catering</h5><p>In-house vegetarian & non-veg catering with customizable South Indian & North Indian menus</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="fas fa-wifi"></i></div><h5>Free WiFi</h5><p>High-speed internet throughout the venue for live streaming and guest connectivity</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="fas fa-music"></i></div><h5>Sound System</h5><p>Professional Dolby sound system with stage lighting and DJ setup available</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h5>24/7 Security</h5><p>Round-the-clock security with CCTV, fire safety equipment, and emergency protocols</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO GALLERY -->
+<section class="section video-section" id="gallery">
+  <div class="container">
+    <h2 class="section-title">Mahal Tour - Slow Motion</h2>
+    <p class="section-subtitle">Experience the grandeur in stunning slow-motion visuals</p>
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="video-container">
+          <span class="video-badge"><i class="fas fa-video"></i> Slow-Mo Tour</span>
+          <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200" style="width:100%;">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+        </div>
+        <div class="text-center mt-3">
+          <small class="text-muted"><i class="fas fa-info-circle"></i> Slow-motion walkthrough of the grand hall, mandapam, and garden area</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing" style="background:var(--dark);">
+  <div class="container">
+    <h2 class="section-title">Our Packages</h2>
+    <p class="section-subtitle">Choose the perfect plan for your celebration</p>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 col-md-6">
+        <div class="pricing-card">
+          <h4>Basic</h4>
+          <div class="price">₹35,000<span>/day</span></div>
+          <ul>
+            <li><i class="fas fa-check"></i> Hall rental (4 hrs)</li>
+            <li><i class="fas fa-check"></i> 300 guests capacity</li>
+            <li><i class="fas fa-check"></i> Basic sound system</li>
+            <li><i class="fas fa-check"></i> Parking</li>
+            <li><i class="fas fa-times" style="color:#dc3545;"></i> Catering</li>
+            <li><i class="fas fa-times" style="color:#dc3545;"></i> Decoration</li>
+          </ul>
+          <a href="#" onclick="openBookingModal()" class="btn btn-outline-gold" style="background:transparent;border:2px solid var(--gold);color:var(--gold);padding:10px 30px;border-radius:50px;font-weight:600;text-decoration:none;display:inline-block;">Book Now</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="pricing-card featured">
+          <h4>Premium</h4>
+          <div class="price">₹65,000<span>/day</span></div>
+          <ul>
+            <li><i class="fas fa-check"></i> Full day hall rental</li>
+            <li><i class="fas fa-check"></i> 800+ guests capacity</li>
+            <li><i class="fas fa-check"></i> Dolby sound system</li>
+            <li><i class="fas fa-check"></i> AC throughout</li>
+            <li><i class="fas fa-check"></i> Premium decoration</li>
+            <li><i class="fas fa-check"></i> Catering (100 guests)</li>
+          </ul>
+          <a href="#" onclick="openBookingModal()" class="btn" style="background:linear-gradient(135deg,var(--gold),var(--dark-gold));color:var(--dark);padding:10px 30px;border-radius:50px;font-weight:600;text-decoration:none;display:inline-block;border:none;">Book Now</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="pricing-card">
+          <h4>Royal</h4>
+          <div class="price">₹1,00,000<span>/day</span></div>
+          <ul>
+            <li><i class="fas fa-check"></i> 24 hrs hall access</li>
+            <li><i class="fas fa-check"></i> 1000+ guests capacity</li>
+            <li><i class="fas fa-check"></i> Premium sound & lights</li>
+            <li><i class="fas fa-check"></i> AC + VIP lounge</li>
+            <li><i class="fas fa-check"></i> Royal decoration</li>
+            <li><i class="fas fa-check"></i> Full catering + DJ</li>
+          </ul>
+          <a href="#" onclick="openBookingModal()" class="btn btn-outline-gold" style="background:transparent;border:2px solid var(--gold);color:var(--gold);padding:10px 30px;border-radius:50px;font-weight:600;text-decoration:none;display:inline-block;">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVAILABILITY -->
+<section class="section" id="availability">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Date Availability</h2>
+    <p class="section-subtitle"><span style="color:#28a745;">● Available</span> &nbsp; <span style="color:#dc3545;">● Booked</span> &nbsp; <span style="color:var(--gold);">● Today</span> — Click to book</p>
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="calendar-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:15px;">
+            <h5 style="color:var(--gold);margin:0;"><i class="fas fa-calendar"></i> <span id="calMonth">June 2026</span></h5>
+            <div>
+              <button class="btn btn-sm" onclick="prevMonth()" style="background:rgba(212,175,55,0.1);color:var(--gold);border:1px solid rgba(212,175,55,0.2);"><i class="fas fa-chevron-left"></i></button>
+              <button class="btn btn-sm" onclick="nextMonth()" style="background:rgba(212,175,55,0.1);color:var(--gold);border:1px solid rgba(212,175,55,0.2);"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="date-grid" id="calendarGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials" style="background:var(--dark);">
+  <div class="container">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <div class="row g-4 mt-4">
+      <div class="col-md-4"><div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"எங்கள் திருமணத்திற்கு சிறந்த இடம். மிக அழகான அலங்காரம், சிறந்த சேவை. நன்றி பெரியகருங்கு மஹால்!"</p><div class="customer-name">— K. Murugan, Paramakudi</div></div></div>
+      <div class="col-md-4"><div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Excellent venue! The staff was very cooperative and the hall looked magnificent. Highly recommended for weddings."</p><div class="customer-name">— S. Priya, Ramanathapuram</div></div></div>
+      <div class="col-md-4"><div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><p>"Superb arrangements for our engagement function. Parking was hassle-free and catering was excellent. Will visit again!"</p><div class="customer-name">— M. Rajesh, Madurai</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5><i class="fas fa-landmark"></i> Periyakarunku Mahal</h5>
+        <p style="color:#aaa;font-size:14px;">Alangulam, Ramanathapuram District<br>Tamil Nadu - 623701, India</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5>Contact</h5>
+        <p style="color:#aaa;font-size:14px;">
+          <i class="fas fa-phone" style="color:var(--gold);"></i> <a href="tel:+917337381739">7337381739</a><br>
+          <i class="fas fa-phone" style="color:var(--gold);"></i> <a href="tel:+918667224774">8667224774</a><br>
+          <i class="fab fa-whatsapp" style="color:#25D366;"></i> <a href="https://wa.me/917337381739">7337381739 (WhatsApp)</a><br>
+          <i class="fas fa-envelope" style="color:var(--gold);"></i> info@periyakarunkumahal.com
+        </p>
+      </div>
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <p style="font-size:14px;">
+          <a href="#" onclick="openCustomerModal()"><i class="fas fa-user"></i> Customer Dashboard</a><br>
+          <a href="#" onclick="openAdminModal()"><i class="fas fa-shield-alt"></i> Admin Portal</a><br>
+          <a href="#" onclick="openBookingModal()"><i class="fas fa-calendar-plus"></i> Book Online</a><br>
+          <a href="#gallery"><i class="fas fa-images"></i> Gallery</a>
+        </p>
+      </div>
+    </div>
+    <hr style="border-color:rgba(212,175,55,0.1);margin:30px 0 20px;">
+    <p class="text-center" style="color:#555;font-size:13px;">&copy; 2026 Periyakarunku Mahal. All rights reserved. | Design with <i class="fas fa-heart" style="color:var(--gold);"></i> in Ramanathapuram</p>
+  </div>
+</footer>
+
+<!-- ============ CUSTOMER DASHBOARD MODAL ============ -->
+<div class="modal fade" id="customerModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" style="color:var(--gold);"><i class="fas fa-user-circle"></i> Customer Dashboard - Periyakarunku Mahal</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="max-height:80vh;overflow-y:auto;">
+        <!-- Stats -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3"><div class="stat-card-cust" style="background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.1);border-radius:15px;padding:20px;text-align:center;"><i class="fas fa-calendar-check" style="color:var(--gold);font-size:28px;margin-bottom:8px;"></i><h3 style="color:#fff;font-weight:700;" id="custTotalBookings">3</h3><small style="color:#888;">Total Bookings</small></div></div>
+          <div class="col-md-3"><div class="stat-card-cust" style="background:rgba(40,167,69,0.05);border:1px solid rgba(40,167,69,0.2);border-radius:15px;padding:20px;text-align:center;"><i class="fas fa-check-circle" style="color:#28a745;font-size:28px;margin-bottom:8px;"></i><h3 style="color:#fff;font-weight:700;" id="custConfirmed">2</h3><small style="color:#888;">Confirmed</small></div></div>
+          <div class="col-md-3"><div class="stat-card-cust" style="background:rgba(255,193,7,0.05);border:1px solid rgba(255,193,7,0.2);border-radius:15px;padding:20px;text-align:center;"><i class="fas fa-clock" style="color:#ffc107;font-size:28px;margin-bottom:8px;"></i><h3 style="color:#fff;font-weight:700;" id="custPending">1</h3><small style="color:#888;">Pending</small></div></div>
+          <div class="col-md-3"><div class="stat-card-cust" style="background:rgba(220,53,69,0.05);border:1px solid rgba(220,53,69,0.2);border-radius:15px;padding:20px;text-align:center;"><i class="fas fa-bell" style="color:#dc3545;font-size:28px;margin-bottom:8px;"></i><h3 style="color:#fff;font-weight:700;" id="custNotifications">3</h3><small style="color:#888;">Notifications</small></div></div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div style="background:linear-gradient(135deg,rgba(212,175,55,0.08),rgba(212,175,55,0.02));border:1px solid rgba(212,175,55,0.15);border-radius:15px;padding:25px;margin-bottom:30px;text-align:center;">
+          <h5 style="color:var(--gold);margin-bottom:15px;"><i class="fas fa-bolt"></i> Quick Actions</h5>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <a href="#" onclick="openBookingModal();bootstrap.Modal.getInstance(document.getElementById('customerModal')).hide();" class="btn" style="background:linear-gradient(135deg,var(--gold),var(--dark-gold));color:var(--dark);padding:10px 25px;border-radius:50px;font-weight:600;text-decoration:none;"><i class="fas fa-calendar-plus"></i> Book Now</a>
+            <a href="tel:+917337381739" class="btn" style="background:linear-gradient(135deg,#28a745,#1e7e34);color:#fff;padding:10px 25px;border-radius:50px;font-weight:600;text-decoration:none;"><i class="fas fa-phone-alt"></i> Call 7337381739</a>
+            <a href="#" class="btn" style="background:#25D366;color:#fff;padding:10px 25px;border-radius:50px;font-weight:600;text-decoration:none;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- My Bookings -->
+        <h5 style="color:var(--gold);margin-bottom:15px;"><i class="fas fa-list"></i> My Bookings</h5>
+        <div style="overflow-x:auto;">
+          <table class="table table-dark table-hover" style="font-size:14px;">
+            <thead><tr style="color:var(--gold);"><th>#</th><th>Date</th><th>Event</th><th>Guests</th><th>Package</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>25-Jun-2026</td><td>Wedding</td><td>350</td><td>Premium</td><td>₹65,000</td><td><span style="background:rgba(40,167,69,0.2);color:#28a745;padding:3px 12px;border-radius:50px;font-size:11px;font-weight:600;">Confirmed</span></td><td><a href="tel:+917337381739" style="color:var(--gold);"><i class="fas fa-phone"></i></a></td></tr>
+              <tr><td>2</td><td>12-Jul-2026</td><td>Engagement</td><td>200</td><td>Basic</td><td>₹35,000</td><td><span style="background:rgba(255,193,7,0.2);color:#ffc107;padding:3px 12px;border-radius:50px;font-size:11px;font-weight:600;">Pending</span></td><td><a href="tel:+917337381739" style="color:var(--gold);"><i class="fas fa-phone"></i></a></td></tr>
+              <tr><td>3</td><td>05-Aug-2026</td><td>Birthday</td><td>150</td><td>Basic</td><td>₹35,000</td><td><span style="background:rgba(40,167,69,0.2);color:#28a745;padding:3px 12px;border-radius:50px;font-size:11px;font-weight:600;">Confirmed</span></td><td><a href="tel:+917337381739" style="color:var(--gold);"><i class="fas fa-phone"></i></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Notifications -->
+        <h5 style="color:var(--gold);margin:25px 0 15px;"><i class="fas fa-bell"></i> Notifications</h5>
+        <div class="notification-list">
+          <div style="background:rgba(40,167,69,0.05);border:1px solid rgba(40,167,69,0.15);border-radius:12px;padding:12px 15px;margin-bottom:8px;display:flex;align-items:center;gap:12px;">
+            <i class="fas fa-check-circle" style="color:#28a745;font-size:20px;"></i>
+            <div><strong style="color:#fff;font-size:14px;">Booking Confirmed</strong><br><small style="color:#aaa;">Your wedding booking for Jun 25 is confirmed. SMS sent to 8667224774</small></div>
+            <small style="color:#666;margin-left:auto;">2 days ago</small>
+          </div>
+          <div style="background:rgba(255,193,7,0.05);border:1px solid rgba(255,193,7,0.15);border-radius:12px;padding:12px 15px;margin-bottom:8px;display:flex;align-items:center;gap:12px;">
+            <i class="fas fa-clock" style="color:#ffc107;font-size:20px;"></i>
+            <div><strong style="color:#fff;font-size:14px;">Payment Reminder</strong><br><small style="color:#aaa;">Advance payment of ₹10,000 pending for Jul 12 booking</small></div>
+            <small style="color:#666;margin-left:auto;">5 days ago</small>
+          </div>
+          <div style="background:rgba(13,110,253,0.05);border:1px solid rgba(13,110,253,0.15);border-radius:12px;padding:12px 15px;margin-bottom:8px;display:flex;align-items:center;gap:12px;">
+            <i class="fas fa-info-circle" style="color:#0d6efd;font-size:20px;"></i>
+            <div><strong style="color:#fff;font-size:14px;">SMS Notification</strong><br><small style="color:#aaa;">Your booking details have been sent to 8667224774 via SMS</small></div>
+            <small style="color:#666;margin-left:auto;">1 week ago</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN DASHBOARD MODAL ============ -->
+<div class="modal fade" id="adminModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" style="color:var(--gold);"><i class="fas fa-shield-alt"></i> Admin Portal - Periyakarunku Mahal</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="max-height:80vh;overflow-y:auto;">
+        <!-- Admin Stats -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3"><div class="stat-card-cust" style="background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.1);border-radius:15px;padding:20px;text-align:center;"><i class="fas fa-calendar-check" style="color:var(--gold);font-size:28px;margin-bottom:8px;"></i><h3 style="color:#fff;font-weight:700;">12</h3><small style="color:#888;">Total Bookings</small></div></div>
+          <div class="col-md-3"><div class="stat-card-cust" style="background:rgba(40,167,69,0.05);border:1px solid rgba(40,167,69,0.2);border-radius:15px;padding:20px;text-align:center;"><i class="fas fa-check-circle" style="color:#28a745;font-size:28px;margin-bottom:8px;"></i><h3 style="color:#fff;font-weight:700;">8</h3><small style="color:#888;">Confirmed</small></div></div>
+          <div class="col-md-3"><div class="stat-card-cust" style="background:rgba(255,193,7,0.05);border:1px solid rgba(255,193,7,0.2);border-radius:15px;padding:20px;text-align:center;"><i class="fas fa-clock" style="color:#ffc107;font-size:28px;margin-bottom:8px;"></i><h3 style="color:#fff;font-weight:700;">3</h3><small style="color:#888;">Pending</small></div></div>
+          <div class="col-md-3"><div class="stat-card-cust" style="background:rgba(220,53,69,0.05);border:1px solid rgba(220,53,69,0.2);border-radius:15px;padding:20px;text-align:center;"><i class="fas fa-times-circle" style="color:#dc3545;font-size:28px;margin-bottom:8px;"></i><h3 style="color:#fff;font-weight:700;">1</h3><small style="color:#888;">Cancelled</small></div></div>
+        </div>
+
+        <!-- Admin Actions -->
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px;">
+          <button class="btn" style="background:linear-gradient(135deg,var(--gold),var(--dark-gold));color:var(--dark);padding:10px 20px;border-radius:50px;font-weight:600;border:none;" onclick="showToast('New Booking','New booking request from K. Murugan for Jul 20','📅')"><i class="fas fa-plus"></i> Add Booking</button>
+          <button class="btn" style="background:#28a745;color:#fff;padding:10px 20px;border-radius:50px;font-weight:600;border:none;" onclick="showToast('SMS Sent','Confirmation SMS sent to all pending customers','📱')"><i class="fas fa-sms"></i> Send SMS Reminders</button>
+          <button class="btn" style="background:#dc3545;color:#fff;padding:10px 20px;border-radius:50px;font-weight:600;border:none;"><i class="fas fa-ban"></i> Block Date</button>
+        </div>
+
+        <!-- All Bookings Table -->
+        <h5 style="color:var(--gold);margin-bottom:15px;"><i class="fas fa-list"></i> All Bookings</h5>
+        <div style="overflow-x:auto;">
+          <table class="table table-dark table-hover" style="font-size:13px;">
+            <thead><tr style="color:var(--gold);"><th>ID</th><th>Customer</th><th>Phone</th><th>Date</th><th>Event</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>K. Murugan</td><td>8667224774</td><td>25-Jun-2026</td><td>Wedding</td><td>₹65,000</td><td><span style="background:rgba(40,167,69,0.2);color:#28a745;padding:3px 12px;border-radius:50px;font-size:11px;font-weight:600;">Confirmed</span></td><td><a href="tel:+918667224774" style="color:var(--gold);margin-right:10px;"><i class="fas fa-phone"></i></a> <a href="#" style="color:#28a745;" onclick="showToast('SMS Sent','SMS confirmation sent to 8667224774','📱')"><i class="fas fa-sms"></i></a></td></tr>
+              <tr><td>2</td><td>S. Priya</td><td>9876543210</td><td>28-Jun-2026</td><td>Engagement</td><td>₹35,000</td><td><span style="background:rgba(255,193,7,0.2);color:#ffc107;padding:3px 12px;border-radius:50px;font-size:11px;font-weight:600;">Pending</span></td><td><a href="tel:+919876543210" style="color:var(--gold);margin-right:10px;"><i class="fas fa-phone"></i></a> <a href="#" style="color:#28a745;" onclick="showToast('SMS Sent','Reminder SMS sent to 9876543210','📱')"><i class="fas fa-sms"></i></a></td></tr>
+              <tr><td>3</td><td>M. Rajesh</td><td>7337381739</td><td>12-Jul-2026</td><td>Wedding</td><td>₹65,000</td><td><span style="background:rgba(40,167,69,0.2);color:#28a745;padding:3px 12px;border-radius:50px;font-size:11px;font-weight:600;">Confirmed</span></td><td><a href="tel:+917337381739" style="color:var(--gold);margin-right:10px;"><i class="fas fa-phone"></i></a> <a href="#" style="color:#28a745;" onclick="showToast('SMS Sent','SMS sent to 7337381739','📱')"><i class="fas fa-sms"></i></a></td></tr>
+              <tr><td>4</td><td>R. Kumar</td><td>8667224774</td><td>20-Jul-2026</td><td>Birthday</td><td>₹35,000</td><td><span style="background:rgba(220,53,69,0.2);color:#dc3545;padding:3px 12px;border-radius:50px;font-size:11px;font-weight:600;">Cancelled</span></td><td><a href="tel:+918667224774" style="color:var(--gold);margin-right:10px;"><i class="fas fa-phone"></i></a></td></tr>
+              <tr><td>5</td><td>A. Venkatesh</td><td>8667224774</td><td>02-Aug-2026</td><td>Engagement</td><td>₹45,000</td><td><span style="background:rgba(255,193,7,0.2);color:#ffc107;padding:3px 12px;border-radius:50px;font-size:11px;font-weight:600;">Pending</span></td><td><a href="tel:+918667224774" style="color:var(--gold);margin-right:10px;"><i class="fas fa-phone"></i></a> <a href="#" style="color:#28a745;" onclick="showToast('SMS Sent','Reminder sent to 8667224774','📱')"><i class="fas fa-sms"></i></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Notifications Log -->
+        <h5 style="color:var(--gold);margin:25px 0 15px;"><i class="fas fa-bell"></i> Notification Log / SMS History</h5>
+        <div style="max-height:200px;overflow-y:auto;">
+          <div style="background:rgba(40,167,69,0.05);border:1px solid rgba(40,167,69,0.1);border-radius:10px;padding:10px 15px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+            <span><i class="fas fa-check-circle" style="color:#28a745;"></i> SMS sent to 8667224774 - "Booking confirmed for Jun 25"</span>
+            <small style="color:#666;">10:30 AM</small>
+          </div>
+          <div style="background:rgba(255,193,7,0.05);border:1px solid rgba(255,193,7,0.1);border-radius:10px;padding:10px 15px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+            <span><i class="fas fa-clock" style="color:#ffc107;"></i> SMS sent to 9876543210 - "Payment reminder for Jun 28"</span>
+            <small style="color:#666;">Yesterday</small>
+          </div>
+          <div style="background:rgba(40,167,69,0.05);border:1px solid rgba(40,167,69,0.1);border-radius:10px;padding:10px 15px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+            <span><i class="fas fa-check-circle" style="color:#28a745;"></i> SMS sent to 7337381739 - "Booking confirmed for Jul 12"</span>
+            <small style="color:#666;">2 days ago</small>
+          </div>
+          <div style="background:rgba(13,110,253,0.05);border:1px solid rgba(13,110,253,0.1);border-radius:10px;padding:10px 15px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+            <span><i class="fas fa-info-circle" style="color:#0d6efd;"></i> SMS sent to 8667224774 - "New booking enquiry received"</span>
+            <small style="color:#666;">3 days ago</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BOOKING MODAL ============ -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" style="color:var(--gold);"><i class="fas fa-calendar-plus"></i> Book Periyakarunku Mahal</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert" style="background:rgba(40,167,69,0.1);border:1px solid rgba(40,167,69,0.2);border-radius:12px;padding:12px 15px;font-size:13px;">
+          <i class="fas fa-info-circle" style="color:#28a745;"></i> You'll receive SMS confirmation at your registered number. For enquiries call <strong>7337381739</strong>
+        </div>
+        <form id="bookingForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name *</label>
+              <input type="text" class="form-control" id="bkName" placeholder="Your full name" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" class="form-control" id="bkPhone" placeholder="Mobile number for SMS" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Event Date *</label>
+              <input type="date" class="form-control" id="bkDate" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Event Type</label>
+              <select class="form-select" id="bkEvent">
+                <option>Wedding</option><option>Engagement</option><option>Birthday</option>
+                <option>Corporate Event</option><option>Religious Function</option><option>Other</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Number of Guests</label>
+              <input type="number" class="form-control" id="bkGuests" value="200" min="50" max="1000">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Package</label>
+              <select class="form-select" id="bkPackage" onchange="updateAmount()">
+                <option value="35000">Basic - ₹35,000</option>
+                <option value="65000" selected>Premium - ₹65,000</option>
+                <option value="100000">Royal - ₹1,00,000</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Alternate Phone (WhatsApp)</label>
+              <input type="tel" class="form-control" id="bkAltPhone" placeholder="WhatsApp number for updates">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Total Amount</label>
+              <input type="text" class="form-control" id="bkAmount" value="₹65,000" readonly style="font-weight:700;color:var(--gold)!important;">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Special Requests</label>
+              <textarea class="form-control" id="bkRequest" rows="2" placeholder="Catering preferences, decoration needs..."></textarea>
+            </div>
+          </div>
+        </form>
+        <div style="margin-top:15px;padding:12px;background:rgba(212,175,55,0.05);border-radius:10px;font-size:12px;color:#aaa;">
+          <i class="fas fa-shield-alt" style="color:var(--gold);"></i> By submitting, you agree to our terms. Your data is secure and will only be used for booking purposes.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="background:#333;border:none;padding:10px 25px;border-radius:50px;">Close</button>
+        <button type="button" class="btn" onclick="submitBooking()" style="background:linear-gradient(135deg,var(--gold),var(--dark-gold));color:var(--dark);padding:10px 30px;border-radius:50px;font-weight:600;border:none;">
+          <i class="fas fa-paper-plane"></i> Submit Booking & Send SMS
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+// ===== THREE.JS 3D MAHAL SCENE =====
+(function(){
+  const container = document.getElementById('three-container');
+  if(!container) return;
+  const w = container.clientWidth, h = container.clientHeight;
+  
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, w/h, 0.1, 1000);
+  camera.position.set(10, 7, 14);
+  
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+  container.appendChild(renderer.domElement);
+
+  // Lights
+  scene.add(new THREE.AmbientLight(0x404060, 0.4));
+  const mainLight = new THREE.DirectionalLight(0xffeedd, 1.8);
+  mainLight.position.set(10, 20, 10);
+  mainLight.castShadow = true;
+  scene.add(mainLight);
+  const fillLight = new THREE.DirectionalLight(0x4488ff, 0.3);
+  fillLight.position.set(-10, 5, -10);
+  scene.add(fillLight);
+  const gl1 = new THREE.PointLight(0xd4af37, 0.6, 20);
+  gl1.position.set(3, 6, 3);
+  scene.add(gl1);
+  const gl2 = new THREE.PointLight(0xd4af37, 0.6, 20);
+  gl2.position.set(-3, 6, -3);
+  scene.add(gl2);
+
+  // Ground
+  const gGeo = new THREE.PlaneGeometry(30, 30);
+  const gMat = new THREE.MeshStandardMaterial({color:0x2d5a27, roughness:1});
+  const g = new THREE.Mesh(gGeo, gMat);
+  g.rotation.x = -Math.PI/2;
+  g.position.y = -0.3;
+  g.receiveShadow = true;
+  scene.add(g);
+
+  // Floor Platform
+  const fGeo = new THREE.BoxGeometry(12, 0.3, 10);
+  const fMat = new THREE.MeshStandardMaterial({color:0x8a7a6a, roughness:0.9});
+  const f = new THREE.Mesh(fGeo, fMat);
+  f.position.set(0, -0.15, 0);
+  f.receiveShadow = true;
+  scene.add(f);
+
+  // Main Building (cream stone)
+  const bMat = new THREE.MeshStandardMaterial({color:0xf5e6c
